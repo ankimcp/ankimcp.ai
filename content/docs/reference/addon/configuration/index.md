@@ -46,6 +46,7 @@ Every key, at its default value:
   "max_notes_per_batch": 100,
   "tunnel_server_url": "wss://tunnel.ankimcp.ai",
   "tunnel_client_id": "ankimcp-cli",
+  "tunnel_proxy": "auto",
   "media_import_dir": "",
   "media_allowed_types": [],
   "media_allowed_hosts": [],
@@ -76,6 +77,7 @@ You don't need to include every key. Anything you leave out uses its default, an
 | [`max_notes_per_batch`](#max_notes_per_batch) | integer | `100` |
 | [`tunnel_server_url`](#tunnel_server_url) | string | `"wss://tunnel.ankimcp.ai"` |
 | [`tunnel_client_id`](#tunnel_client_id) | string | `"ankimcp-cli"` |
+| [`tunnel_proxy`](#tunnel_proxy) | string | `"auto"` |
 | [`media_import_dir`](#media_import_dir) | string | `""` |
 | [`media_allowed_types`](#media_allowed_types) | array of strings | `[]` |
 | [`media_allowed_hosts`](#media_allowed_hosts) | array of strings | `[]` |
@@ -249,6 +251,24 @@ The WebSocket address of the tunnel relay the add-on connects to for remote acce
 `string` — default `"ankimcp-cli"`
 
 The OAuth client identifier the add-on presents when signing in to the tunnel.
+
+### `tunnel_proxy`
+
+`string` — default `"auto"` — added in 0.42.0
+
+How the tunnel connection and the tunnel sign-in reach the server. It has no effect on the local HTTP server. Takes effect after an Anki restart.
+
+| Value | Behaviour |
+|---|---|
+| `"auto"` | Follow your system or environment proxy settings (`HTTPS_PROXY`, `ALL_PROXY`, macOS/Windows network settings). With no proxy configured, it connects directly. |
+| `"none"` | Always connect directly and ignore every system and environment proxy. |
+| `"http://host:port"` | Always use this proxy. `https://` works too, and `http://user:password@host:port` adds proxy login. |
+
+SOCKS proxies are not supported. If your system offers only a SOCKS proxy, the tunnel and the sign-in stop with an error that names `tunnel_proxy`; they never silently go around the proxy.
+
+**Tunnel fails while a VPN is on?** Many VPN apps switch on a system proxy that includes a SOCKS entry. Set `"tunnel_proxy": "none"` to connect directly, or set it to the VPN's HTTP proxy address (check the VPN app's settings), then restart Anki.
+
+The route taken (direct, or through which proxy) is shown as a `Route:` line in the tunnel log in the settings dialog. Passwords in a proxy address are never written to logs.
 
 ## Interface
 
