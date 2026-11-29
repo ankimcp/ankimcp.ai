@@ -52,7 +52,7 @@ The main working set. These are the tools your assistant reaches for most.
 | Tool | What it does |
 |---|---|
 | `list_decks` | List all decks. Returns `deck_id`, `name`, `is_filtered`; `include_stats=true` adds per-deck counts. |
-| `create_deck` | Create a new empty deck. Supports `parent::child` nesting, up to 2 levels. Won't overwrite an existing deck. |
+| `create_deck` | Create a new empty deck. Supports `::` nesting up to 10 levels deep (`Spanish::Verbs::Irregular`) and creates any missing parent decks. Returns `decks` (every level's full name), `depth` and `createdParentDecks`. Won't overwrite an existing deck. |
 | `find_notes` | Search for notes using Anki's search syntax. `include_first_field=true` adds a `noteLabels` array (`noteId`, `firstField`, `truncated`, `fullLength`) so you can search and label in one call. |
 | `notes_info` | Get detailed information about specific notes — fields, tags, note type, CSS. `excerpt_chars` caps every field value at that many characters and marks it `truncated`/`fullLength`, a cheap way to survey many notes. |
 | `sync` | Synchronise the collection with AnkiWeb. Asynchronous job: `sync()` starts one, `sync(job_id)` polls its status, `sync(job_id, resolve=...)` resolves a full-sync conflict. |
@@ -108,7 +108,7 @@ Manage card organisation.
 | Action | What it does |
 |---|---|
 | `reposition` | Set the position of new cards in the learning queue. |
-| `change_deck` | Move cards between decks. |
+| `change_deck` | Move cards between decks. Deck names follow the same rules as `create_deck`: blank names, empty levels (`A::::B`) and control characters are rejected. |
 | `bury` | Hide cards until tomorrow. |
 | `unbury` | Un-hide buried cards. |
 | `suspend` | Exclude cards from review indefinitely. |
