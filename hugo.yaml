@@ -158,9 +158,9 @@ params:
   affonsoProgramId: ""
 
   banner:
-    key: 'release-addon-v0.42.0'
+    key: 'maintenance-2026-12-05-scheduled'
     message: |
-      🆕 **Add-on 0.42.0: decks up to 10 levels deep** — after updating, refresh the tools list in Claude or ChatGPT so your AI sees the change. [How to refresh →](/blog/v0.42.0-nested-decks-release/#refresh-the-tools-list)
+      🛠️ **Scheduled maintenance: December 5, 07:00–11:00 UTC** — all AnkiMCP services will be unavailable. [Status page →](https://status.ankimcp.ai/)
 
   analytics:
     umami:
