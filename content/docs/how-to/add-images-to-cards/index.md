@@ -1,7 +1,7 @@
 ---
-title: "How to Add Images to Anki Cards (Manually or with AI)"
+title: "How to Add Images or Pictures to Anki Cards (Manually or with AI)"
 linkTitle: "Add images to cards"
-description: "Two ways to add images to Anki cards: paste them into Anki's editor, or let AI build the picture flashcards for you from a link or a file."
+description: "Yes, you can add pictures to Anki cards: paste the image into a field or click the paperclip in Anki's editor. Or let AI build picture flashcards for you."
 keywords:
   - how to add image to anki card
   - add images to anki cards

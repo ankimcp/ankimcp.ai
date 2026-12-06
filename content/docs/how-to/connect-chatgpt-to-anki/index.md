@@ -128,6 +128,7 @@ The add-on is free. The tunnel has a free tier to get started and a paid tier fo
 
 - New to local vs. remote? Read [Remote vs local access](/docs/concepts/remote-vs-local/) to choose the right path.
 - Want better cards? Try these [AI prompts for Anki](/docs/how-to/anki-ai-prompts/).
+- Comparing approaches? See how the [Anki AI options](/docs/concepts/anki-ai/) stack up, from card generators to add-ons.
 
 ---
 

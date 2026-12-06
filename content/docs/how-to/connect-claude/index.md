@@ -305,6 +305,7 @@ Only for the Claude Code CLI path. The Desktop bundle and the add-on include eve
 - New to local vs. remote? Read [Remote vs local access](/docs/concepts/remote-vs-local/) to understand when you need the tunnel.
 - Ready to make cards? Try our [Anki AI prompts](/docs/how-to/anki-ai-prompts/).
 - Use Cursor, Cline, or another tool? See [Connect coding tools](/docs/how-to/connect-mcp-clients/).
+- Comparing approaches? See [every way to use Anki AI](/docs/concepts/anki-ai/), from card generators to add-ons.
 
 ---
 

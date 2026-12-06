@@ -1,7 +1,7 @@
 ---
 title: "How to Enable LaTeX in Anki (Generate LaTeX Images Setting)"
 linkTitle: "Enable LaTeX images"
-description: "Enable LaTeX in Anki: check 'Generate LaTeX images' in Preferences → Review. Setup steps, when to use MathJax instead, and fixes for common errors."
+description: "Seeing 'LaTeX image generation is disabled in the preferences'? Check 'Generate LaTeX images' in Preferences → Review. Plus when to use MathJax instead."
 keywords:
   - anki latex
   - generate latex images

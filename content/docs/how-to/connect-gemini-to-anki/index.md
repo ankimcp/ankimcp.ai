@@ -151,6 +151,7 @@ Yes. Gemini CLI is a terminal tool that connects to MCP servers directly, includ
 
 - New to local vs. remote? Read [Remote vs local access](/docs/concepts/remote-vs-local/) to choose the right path.
 - Want better cards? Try these [AI prompts for Anki](/docs/how-to/anki-ai-prompts/).
+- Comparing approaches? Read [Anki AI explained](/docs/concepts/anki-ai/) for every way to use AI with Anki.
 
 ---
 

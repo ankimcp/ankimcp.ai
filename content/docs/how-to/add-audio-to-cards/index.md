@@ -1,7 +1,7 @@
 ---
 title: "How to Add Audio to Anki Cards (Manually or with AI)"
 linkTitle: "Add audio to cards"
-description: "Two ways to add audio to Anki cards: attach or record sound in Anki's editor, or let AI store the audio file and build the flashcard for you."
+description: "Add audio to Anki cards without an add-on: click the paperclip to attach a sound file or the microphone to record. Or let AI build the audio card for you."
 keywords:
   - anki audio flashcards
   - add audio to anki cards
