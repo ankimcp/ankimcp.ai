@@ -6,7 +6,7 @@ sitemap_priority: 0.3
 
 ## Privacy Policy
 
-**Effective Date:** October 24, 2026
+**Effective Date:** December 17, 2026
 
 {{< callout type="info" >}}
 **The short version.** This summary is for convenience only — the full policy below is what applies.
@@ -30,8 +30,10 @@ We use [Umami](https://umami.is), a privacy-focused, self-hosted analytics platf
 - Page views and referrer URLs
 - Browser type and operating system
 - Country-level location (from IP, which is not stored)
+- Clicks on certain buttons, such as "Get Started"
+- For a sample of visits, heatmap data: where on the page people click, how far they scroll, the page address, the page and window size, and the time
 
-Umami **does not use cookies**, does not track users across sites, and does not collect personal information. All data is aggregated and anonymous.
+Umami **does not use cookies** and does not track users across sites. Heatmap data is linked to an anonymous visit, not to your name, email, or account. It does not include the content of the page or anything you type. We do not record replays of your visit.
 
 #### Marketing Attribution and Referrals
 We want to know which campaigns and partners bring people to AnkiMCP. For that we use two cookies, set only in the cases below:
@@ -219,7 +221,7 @@ Since we use cookieless, anonymous analytics, there is no personal website analy
 
 ### 5. Data Retention
 
-- **Analytics data** is aggregated and anonymous — no individual user data is stored
+- **Analytics data**, including heatmap data, is linked to anonymous visits. We do not use it to identify you
 - **Attribution and referral cookies** expire in your browser after up to **180 days** (attribution) and **60 days** (referral). Attribution and referral data saved to your account is retained for the lifetime of the account and deleted upon account deletion; copies passed to our Payment Provider with an order are kept with that order under its retention rules
 - **Forum posts** are retained for as long as the forum operates. Soft-deleted posts are permanently purged after 30 days.
 - **Forum IP addresses** are retained for security and anti-abuse purposes
