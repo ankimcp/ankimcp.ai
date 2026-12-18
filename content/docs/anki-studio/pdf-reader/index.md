@@ -22,7 +22,7 @@ draft: false
 
 Each PDF lives in a **PDF project**: a folder in your [Media Library](/docs/anki-studio/media-library/) that holds the PDF and the images you save from it. You open the project, and the PDF opens in a full-screen reader with tools for highlighting, notes, bookmarks, and captures.
 
-While the reader is open, your AI can look at it through four Studio tools. It can see which page you're on, read any page as text or as a picture, list your highlights and notes, and fetch the images you saved. It only reads. It can't change your PDF or your notes.
+While the reader is open, your AI can work in it with you through the Studio tools. It can see which page you're on, read any page as text or as a picture, search the PDF, and list your highlights and notes. It can also add its own highlights, notes, bookmarks and captures, and jump to a page when you ask. It can only change or delete what it made. Your own notes stay yours.
 
 ## Getting started
 
@@ -107,11 +107,21 @@ The reader follows the dashboard's light or dark theme. Switch it in the sidebar
 
 To let your AI see the reader, add the **Studio MCP URL** to Claude or ChatGPT. Find it on the Studio page under "Build with your AI" by clicking **Copy Studio MCP URL**. It's separate from the tunnel URL that connects your AI to Anki. See [Anki Studio](/docs/anki-studio/) for how the two fit together.
 
-**The reader has to be open in a dashboard tab in your browser.** Your AI reads what you have open there, and nothing else. It can't open a PDF on its own, and it can't change anything.
+**The reader has to be open in a dashboard tab in your browser.** Your AI works on what you have open there, and nothing else. It can't open a PDF on its own.
 
-If you have several readers open, the AI reads the **active** one: the reader on screen, or, if they're all minimized, the one you used last. When everything is minimized, the active reader's chip is filled in, and the others are outlined — so you can see at a glance which one your AI is looking at.
+If you have several readers open, the AI works in the **active** one: the reader on screen, or, if they're all minimized, the one you used last. When everything is minimized, the active reader's chip is filled in, and the others are outlined — so you can see at a glance which one your AI is looking at.
 
-### The four tools
+### What your AI can and can't change
+
+- **It can only change or delete what it made.** Everything your AI adds is marked as its own. If it tries to change or delete one of your highlights, notes, bookmarks or captures, the tool refuses and tells it to ask you.
+- **Your words on its items are protected too.** If you type your own text onto something your AI made — a comment on its highlight or capture, a label on its bookmark — it can no longer change or delete that item. Clear the text, and it can again.
+- **It can reply under your notes.** This is the one exception. If you leave a question in a note, your AI can answer in that note's thread. It adds a reply. It never changes what you wrote.
+- **Deleting one of its highlights or notes deletes the whole thread**, including replies you wrote there. Your AI is told this before it deletes, and it's told how many replies went with it. You can undo it in the reader.
+- **A bookmark or capture it deletes is gone for good.** The capture's image file is removed too.
+- **It moves your view only when you ask.** "Show me chapter 3" scrolls the reader. Reading and searching don't move anything.
+- **Your PDF file is never changed.** Like your own notes, your AI's notes are saved to your account, not into the PDF.
+
+### Reading tools
 
 - **`pdf_reader_status`** answers "what am I reading?" It reports the project, the file name, the page you're on out of the total, the zoom level, and the PDF's details: title, author, subject, keywords, and dates.
 - **`pdf_reader_get_page`** reads one page. It can get the page in one of three formats:
@@ -120,8 +130,27 @@ If you have several readers open, the AI reads the **active** one: the reader on
   - **pdf** is a one-page PDF. It only works in AI apps that accept PDF files.
 
   By default the page comes back **clean**, without your markup. When it asks for an image, your AI can turn on `annotations` to draw your highlights, shapes, ink, text boxes, and note markers on it. If a page has no text (a scanned page, for example), your AI is told to ask for an image instead.
-- **`pdf_reader_list_annotations`** lists your highlights and notes, each with its page, type, and your comment. It can narrow the list to a range of pages, to one kind of annotation, or both. It returns 50 at a time by default (up to 200) and can fetch more in pages.
-- **`pdf_reader_get_capture`** fetches one of your captures, along with its page, when you saved it, and your comment.
+- **`pdf_reader_list_annotations`** lists the highlights and notes, each with its page, type, and comment. It also says which ones your AI made. It can narrow the list to a range of pages, to one kind of annotation, or both. It returns 50 at a time by default (up to 200) and can fetch more in pages.
+- **`pdf_reader_get_capture`** fetches one capture, along with its page, when it was saved, and its comment. A very large image is sent smaller so it fits.
+- **`pdf_reader_search`** finds a word or phrase anywhere in the PDF, or on one page. Each hit comes with its page and the words around it, and your AI can highlight a hit exactly. Small differences don't matter: a word split by a hyphen at the end of a line is still found, and so are accented letters typed without the accent. It takes about a second on a 1,200-page book. It doesn't move your view.
+- **`pdf_reader_get_selection`** reads the text you have selected with the mouse right now. Select a passage, then say "explain this" or "make a card from this".
+- **`pdf_reader_get_outline`** reads the PDF's table of contents, so your AI knows where each chapter starts. Not every PDF has one. If yours doesn't, your AI is told so and can search instead.
+
+### Tools that move your view
+
+- **`pdf_reader_go_to`** scrolls the reader to a page, a spot on a page, or an annotation. It changes nothing in your notes. Your AI is told to use it only when you ask to be shown something, because it takes you away from where you were reading.
+
+### Writing tools
+
+- **`pdf_reader_add_markup`** highlights, underlines, strikes out, or squiggles a passage, with an optional note. It works on whole words within one page. If the same passage appears more than once, your AI has to say which one it means. Scanned pages with no text can't be marked.
+- **`pdf_reader_add_note`** puts a sticky note on a page. This works on scanned pages too.
+- **`pdf_reader_add_bookmark`** bookmarks a page, with an optional note. It shows up in your Bookmarks tab like one you made.
+- **`pdf_reader_create_capture`** saves a picture of a page, or of one part of it, into the project's captures. By default the picture shows the clean page; your AI can ask for your markup to be drawn on it. The image is stored in your Media Library and counts against your storage.
+- **`pdf_reader_reply`** adds a reply in an annotation's thread, including one of yours. Your AI is told to use it only when you ask for an answer in the document. Otherwise it answers in the chat.
+- **`pdf_reader_set_text`** changes the text of something your AI made: a note, the note on a highlight or bookmark, or a capture's comment.
+- **`pdf_reader_delete_annotation`** deletes something your AI made.
+
+Highlights and sticky notes your AI adds can be undone in the reader, the same as your own.
 
 ### Things to ask
 
@@ -136,6 +165,20 @@ If you have several readers open, the AI reads the **active** one: the reader on
 > Make a card from the capture I commented "exam".
 
 > Make cards from every highlight I commented "definition".
+
+> Find every place this book mentions "half-life" and highlight them.
+
+> Explain what I've selected.
+
+> Show me where chapter 5 starts.
+
+> I left a question in a note on page 31. Answer it there.
+
+> Bookmark the pages I should reread before the exam, with a note saying why.
+
+> Capture the table on page 27 and make a card from it.
+
+> Remove the highlights you added on page 12.
 
 ## Limits and plans
 
@@ -171,13 +214,25 @@ Say you're a med student working through a pharmacology PDF.
 ## Common questions
 
 **Can my AI open a PDF for me?**
-No. You open the project in the reader, and the AI reads what's open. It can't open, edit, or annotate anything.
+No. You open the project in the reader, and the AI works on what's open.
+
+**Can my AI change or delete my highlights and notes?**
+No. It can only change or delete what it made. The one thing it can do to your annotations is add a reply under them.
+
+**My AI says the Reader page is out of date.**
+The reader tab was open since before Studio was updated, so it doesn't know the newer tools yet. Your AI is told: *"This studio Reader page is out of date for this tool (it was opened before the tool was added). Ask the user to reload the Reader page, then try again."* Reload the dashboard tab and ask again.
+
+**My AI can't highlight a passage.**
+It marks whole words on one page. A scanned page with no text can't be highlighted; ask for a sticky note or a capture there instead. If the passage appears more than once, your AI gets the list of matches and has to pick one.
 
 **What if nothing is open?**
-If no reader is open, or no dashboard tab is open at all, your AI gets: *"No PDF or video is open in the studio Reader. Open a PDF or video project in the Reader page first."* Open the project and ask again.
+If no reader is open, or no dashboard tab is open at all, your AI gets: *"No PDF, EPUB or video is open in the studio Reader. Open a PDF, EPUB or video project in the Reader page first."* Open the project and ask again.
+
+**My AI says the document is not loaded yet.**
+The project is open, but the PDF is still opening. A large PDF can take up to half a minute. Wait for the pages to appear, then ask again. If it still says so, look at the reader: it may be showing an error, or asking for the PDF's password.
 
 **What if a video is open instead?**
-The PDF tools don't read videos. Your AI gets: *"The studio Reader has a video open, which this tool does not read. Use the video_reader_* tools for it."* Show the PDF reader, or use the [Video Player](/docs/anki-studio/video-player/) tools.
+The PDF tools don't read videos. Your AI gets: *"The studio Reader has a video project open, which this tool does not read. Use the video_reader_* tools for it."* Show the PDF reader, or use the [Video Player](/docs/anki-studio/video-player/) tools.
 
 **What if the AI asks for a page that doesn't exist?**
 It's told how many pages there are, for example: *"Page 13 does not exist; the document has 12 pages."*
@@ -201,6 +256,7 @@ If a reader crashes, only that reader closes, and you see "The reader failed and
 
 - [Media Library](/docs/anki-studio/media-library/) — where your PDFs and captures are stored.
 - [Sandbox](/docs/anki-studio/sandbox/) — draft cards from your PDF with your AI and see them render before they reach your deck.
+- [EPUB Reader](/docs/anki-studio/epub-reader/) — the same idea for EPUB books.
 - [Video Player](/docs/anki-studio/video-player/) — the same idea for lecture videos on your computer.
 - [PDF to Anki cards](/docs/how-to/pdf-to-anki/) — the other ways to get cards out of a PDF, including attaching it straight in the chat.
 

@@ -22,7 +22,7 @@ draft: false
 
 Each video lives in a **video project** — a folder in your [Media Library](/docs/anki-studio/media-library/) that Studio knows belongs to the player. You open the project, pick the video file from your computer, and watch. While you watch you can bookmark moments, mark a span of time, draw on the frame, and save still images called **captures**. Add a subtitle file and you also get a searchable transcript.
 
-Your AI reads what you have open, through Studio. It can see the current frame, read the subtitles, and list your bookmarks and drawings — then build cards from them.
+Your AI works on what you have open, through Studio. It can see the current frame, read the subtitles, and list your bookmarks and drawings — then build cards from them. It can also add its own notes, bookmarks and captures while you watch, and jump to a moment when you ask. It can only delete what it made.
 
 ## Getting started
 
@@ -105,17 +105,37 @@ If the player ever crashes, only it closes, with the message "The reader failed 
 
 Your AI reaches the player through the **Studio MCP URL** — copy it from the Studio page in your dashboard (**Build with your AI → Copy Studio MCP URL**) and add it to Claude or ChatGPT. It's separate from the tunnel URL that connects your AI to Anki. See [Connect MCP clients](/docs/how-to/connect-mcp-clients/) if you haven't added it yet.
 
-The player has to be **open in a dashboard tab in your browser**. Your AI reads what you have open there, read-only. It can't open, play, or pick videos by itself — that's always you. If several readers are open, it reads the one on screen, or else the one you used most recently. When everything is minimized, that reader's chip is filled in, and the others are outlined — so you can see at a glance which one your AI is looking at.
+The player has to be **open in a dashboard tab in your browser**. Your AI works on what you have open there. It can't open or pick videos by itself — that's always you. If several readers are open, it works in the one on screen, or else the one you used most recently. When everything is minimized, that reader's chip is filled in, and the others are outlined — so you can see at a glance which one your AI is looking at.
 
-The five video tools:
+**What your AI can and can't change:**
+
+- **It can only delete what it made.** Everything your AI adds is marked as its own. If it tries to delete one of your bookmarks, spans, drawings or captures, the tool refuses and tells it to ask you.
+- **You can undo what it adds and what it deletes**, with the player's **Undo**, the same as your own changes.
+- **A capture it deletes isn't removed right away.** The image file stays until you close the player, and is removed then unless you undid the deletion.
+- **It moves your video only when you ask.** "Show me the part about mitosis" jumps the player there. The exception is the brief jump there and back when it needs a frame from another time.
+- **Your video file is never changed or uploaded.**
+
+The reading tools:
 
 - **`video_reader_status`** — your AI calls this first. It reports the project and file name and, once the video is open, the position, length, whether it's playing or paused, speed, frame size, your current selection, and the subtitle track's name and caption count. If you haven't picked the file yet, it says so.
 - **`video_reader_get_frame`** — gets a frame as an image: the one on screen, the one at a given time, or the one for a specific annotation. For an annotation, it takes the frame where the annotation starts; for a rectangle or ellipse it crops to the area you marked, and for an arrow, freehand line, or text it shows the whole frame with your drawing on top. Your AI can also ask for every drawing on screen at that time to be drawn into the frame. Asking for a different time **briefly jumps your video there and back**, so don't be surprised if it flickers. The reply always states the time the frame actually shows.
 - **`video_reader_get_subtitles`** — reads the transcript, with start and end times for each caption. Your AI can ask for just a time window, like minutes 10 to 20.
-- **`video_reader_list_annotations`** — lists your bookmarks, spans, drawings, and captures, each with its time, type, and your note, optionally filtered by time or type.
-- **`video_reader_get_capture`** — gets one of your saved captures, with its time and your comment.
+- **`video_reader_list_annotations`** — lists the bookmarks, spans, drawings, and captures, each with its time, type, and note, optionally filtered by time or type. It also says which ones your AI made.
+- **`video_reader_get_capture`** — gets one saved capture, with its time and comment. A very large image is sent smaller so it fits.
 
-**Before you pick the file**, your AI can still check the status, list your annotations, and get your captures — those live in your account. Frames and subtitle text need the video to be open.
+The tool that moves your video:
+
+- **`video_reader_seek`** — moves the playback position to a moment and leaves it there. It changes nothing in your notes. Your AI is told to use it only when you ask to be shown a moment, because it takes you away from where you were watching.
+
+The writing tools:
+
+- **`video_reader_add_note`** — adds a note at a moment, or over a span of time. If your AI gives only a start, the note covers the subtitle line at that moment.
+- **`video_reader_add_markup`** — marks a passage of the subtitles, the same span **Mark span** makes, with an optional note. The mark covers whole subtitle lines. It needs a subtitle track; without one, your AI can add a note instead.
+- **`video_reader_add_bookmark`** — bookmarks a moment, with an optional note. It shows up in your Bookmarks tab like one you made.
+- **`video_reader_create_capture`** — saves a frame, or one part of it, into the project's captures: the frame on screen, or the one at a given time. For another time, it **briefly jumps your video there and back**. By default the picture shows the clean frame; your AI can ask for your drawings to be drawn on it. The image is stored in your Media Library and counts against your storage.
+- **`video_reader_delete_annotation`** — deletes something your AI made.
+
+**Before you pick the file**, your AI can still check the status, list your annotations, and get your captures — those live in your account. Frames, subtitle text, seeking, and everything your AI writes need the video to be open.
 
 Things to ask:
 
@@ -129,9 +149,19 @@ Things to ask:
 
 > Make cards from everything I marked with the note "exam".
 
+> Bookmark every moment where the lecturer starts a new topic, with the topic as the note.
+
+> Mark the sentence where she defines "curvature".
+
+> Capture the slide on screen and make a card from it.
+
+> Take me to the part where he explains the second equation.
+
+> Delete the bookmarks you added.
+
 ## Limits and plans
 
-- **Projects:** the Free plan includes **1 video project** (and 1 PDF project). A paid plan — Plus or Pro — removes that limit. Everyone has a hard cap of **100 projects**. If you downgrade, the projects you already have are kept.
+- **Projects:** the Free plan includes **1 video project** (and 1 PDF project and 1 EPUB project). A paid plan — Plus or Pro — removes that limit. Everyone has a hard cap of **100 projects**. If you downgrade, the projects you already have are kept.
 - **Storage:** your videos aren't uploaded, so they don't use storage. Captures and the subtitle file do count toward your Media Library storage — see [Media Library](/docs/anki-studio/media-library/) for the numbers.
 - **What your AI receives:** each answer is capped at about 700 KB. Frames are shrunk step by step to fit — down to 854 pixels wide. If even that doesn't fit, your AI gets a "too large" message instead.
 - **Annotations:** up to 2,000 per video, each up to 256 KB. They sync live between readers showing the same video, for example in two browser tabs. Deleting a project's video (or your account) deletes its annotations.
@@ -162,10 +192,10 @@ No. Only the fingerprint is saved. Captures you make and the subtitle file you a
 **I renamed my video file. Will the project still recognise it?**
 Yes. A file with the same size and length counts as the same video.
 
-**My AI says "No PDF or video is open in the studio Reader. Open a PDF or video project in the Reader page first."**
+**My AI says "No PDF, EPUB or video is open in the studio Reader. Open a PDF, EPUB or video project in the Reader page first."**
 The player isn't open in a dashboard tab. Open the project in the Video Player — minimized is fine — and ask again.
 
-**My AI says "The studio Reader has a video open, which this tool does not read."**
+**My AI says "The studio Reader has a video project open, which this tool does not read."**
 The other way around also happens: your AI tried a PDF tool while a video is open, or a video tool while a PDF is shown. It should switch to the right tools on its own; if not, tell it which one you mean.
 
 **My AI says "The project is open but its video file is not loaded yet; ask the user to open the file in the Reader."**
@@ -178,7 +208,13 @@ It asked for a moment the video doesn't have — for example "Time 900s is past 
 The dashboard tab in your browser took too long to reply. Make sure the player is still open there and ask again.
 
 **Can my AI play or pause the video for me?**
-No. It reads what you have open; it doesn't control the player. The one exception: asking for a frame at another time briefly jumps the video there and back.
+No. It can't play or pause. It can jump to a moment when you ask it to. Asking for a frame or a capture at another time also briefly jumps the video there and back.
+
+**Can my AI delete my bookmarks and drawings?**
+No. It can only delete what it made, and you can undo that in the player.
+
+**My AI says the Reader page is out of date.**
+The player tab was open since before Studio was updated, so it doesn't know the newer tools yet. Your AI is told: *"This studio Reader page is out of date for this tool (it was opened before the tool was added). Ask the user to reload the Reader page, then try again."* Reload the dashboard tab, pick your video again, and ask again.
 
 ## Next steps
 
