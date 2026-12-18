@@ -6,7 +6,7 @@ sitemap_priority: 0.3
 
 ## Privacy Policy
 
-**Effective Date:** December 17, 2026
+**Effective Date:** December 18, 2026
 
 {{< callout type="info" >}}
 **The short version.** This summary is for convenience only — the full policy below is what applies.
@@ -222,6 +222,7 @@ Since we use cookieless, anonymous analytics, there is no personal website analy
 ### 5. Data Retention
 
 - **Analytics data**, including heatmap data, is linked to anonymous visits. We do not use it to identify you
+- **Heatmap data** is deleted after **90 days**
 - **Attribution and referral cookies** expire in your browser after up to **180 days** (attribution) and **60 days** (referral). Attribution and referral data saved to your account is retained for the lifetime of the account and deleted upon account deletion; copies passed to our Payment Provider with an order are kept with that order under its retention rules
 - **Forum posts** are retained for as long as the forum operates. Soft-deleted posts are permanently purged after 30 days.
 - **Forum IP addresses** are retained for security and anti-abuse purposes
