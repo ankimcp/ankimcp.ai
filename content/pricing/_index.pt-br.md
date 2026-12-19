@@ -47,7 +47,7 @@ O [add-on](https://ankiweb.net/shared/info/124672614) e a [CLI](https://github.c
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>1 <a href="/docs/anki-studio/knowledge-roadmap/">mapa de conhecimento</a></span></li>
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>30 MB de armazenamento na <a href="/docs/anki-studio/media-library/">biblioteca de mídia</a></span></li>
 </ul>
-<a class="pricing-card__cta pricing-card__cta--remote-free" href="/pt-br/docs/how-to/connect-chatgpt-to-anki/">Configurar o acesso remoto</a>
+<a class="pricing-card__cta pricing-card__cta--remote-free" data-umami-event="pricing-free" href="/pt-br/docs/how-to/connect-chatgpt-to-anki/">Configurar o acesso remoto</a>
 </div>
 </div>
 <div class="pricing-card pricing-card--remote-paid">
@@ -71,7 +71,7 @@ O [add-on](https://ankiweb.net/shared/info/124672614) e a [CLI](https://github.c
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>1 GB de armazenamento na <a href="/docs/anki-studio/media-library/">biblioteca de mídia</a></span></li>
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span>Apoia o desenvolvimento ativo &amp; os novos recursos</li>
 </ul>
-<a class="pricing-card__cta pricing-card__cta--remote-paid" href="https://web.ankimcp.ai/settings">Liberar o ilimitado</a>
+<a class="pricing-card__cta pricing-card__cta--remote-paid" data-umami-event="pricing-plus" href="https://web.ankimcp.ai/settings">Liberar o ilimitado</a>
 </div>
 </div>
 <div class="pricing-card pricing-card--pro">
@@ -93,7 +93,7 @@ O [add-on](https://ankiweb.net/shared/info/124672614) e a [CLI](https://github.c
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>30.000 créditos de <a href="/docs/anki-studio/text-to-speech/">texto para fala</a> / mês</span></li>
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>3 GB de armazenamento na <a href="/docs/anki-studio/media-library/">biblioteca de mídia</a></span></li>
 </ul>
-<a class="pricing-card__cta pricing-card__cta--pro" href="https://web.ankimcp.ai/settings">Quero o Hosted Anki</a>
+<a class="pricing-card__cta pricing-card__cta--pro" data-umami-event="pricing-pro" href="https://web.ankimcp.ai/settings">Quero o Hosted Anki</a>
 </div>
 </div>
 </div>

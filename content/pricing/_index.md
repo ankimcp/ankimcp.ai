@@ -47,7 +47,7 @@ The [add-on](https://ankiweb.net/shared/info/124672614) and the [CLI](https://gi
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>1 <a href="/docs/anki-studio/knowledge-roadmap/">knowledge roadmap</a></span></li>
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>30 MB <a href="/docs/anki-studio/media-library/">media library</a> storage</span></li>
 </ul>
-<a class="pricing-card__cta pricing-card__cta--remote-free" href="/docs/how-to/connect-chatgpt-to-anki/">Set up remote</a>
+<a class="pricing-card__cta pricing-card__cta--remote-free" data-umami-event="pricing-free" href="/docs/how-to/connect-chatgpt-to-anki/">Set up remote</a>
 </div>
 </div>
 <div class="pricing-card pricing-card--remote-paid">
@@ -71,7 +71,7 @@ The [add-on](https://ankiweb.net/shared/info/124672614) and the [CLI](https://gi
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>1 GB <a href="/docs/anki-studio/media-library/">media library</a> storage</span></li>
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span>Supports active development &amp; new features</li>
 </ul>
-<a class="pricing-card__cta pricing-card__cta--remote-paid" href="https://web.ankimcp.ai/settings">Go unlimited</a>
+<a class="pricing-card__cta pricing-card__cta--remote-paid" data-umami-event="pricing-plus" href="https://web.ankimcp.ai/settings">Go unlimited</a>
 </div>
 </div>
 <div class="pricing-card pricing-card--pro">
@@ -93,7 +93,7 @@ The [add-on](https://ankiweb.net/shared/info/124672614) and the [CLI](https://gi
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>30,000 <a href="/docs/anki-studio/text-to-speech/">text-to-speech</a> credits / month</span></li>
 <li class="is-yes"><span class="pricing-card__icon" aria-hidden="true">✓</span><span>3 GB <a href="/docs/anki-studio/media-library/">media library</a> storage</span></li>
 </ul>
-<a class="pricing-card__cta pricing-card__cta--pro" href="https://web.ankimcp.ai/settings">Get Hosted Anki</a>
+<a class="pricing-card__cta pricing-card__cta--pro" data-umami-event="pricing-pro" href="https://web.ankimcp.ai/settings">Get Hosted Anki</a>
 </div>
 </div>
 </div>

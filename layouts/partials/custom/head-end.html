@@ -179,6 +179,60 @@
   })();
 </script>
 
+<!-- Umami click events for elements that can't be tagged in markup: outbound
+     links, code copy buttons and tabs. Anything that already carries
+     data-umami-event (hero and pricing buttons) keeps its own name. Umami reads
+     the attributes at click time, so tagging on DOMContentLoaded is early enough. -->
+<script>
+  (function () {
+    // Matched as a prefix of host + path + query; first match wins. Any other
+    // external link is "outbound-link". The clicked URL is sent as event data.
+    var OUTBOUND_EVENTS = [
+      ["web.ankimcp.ai", "outbound-dashboard"],
+      ["studio.ankimcp.ai", "outbound-studio"],
+      ["forum.ankimcp.ai", "outbound-forum"],
+      ["ankiweb.net/shared/info/124672614", "outbound-anki-addon"],
+      ["play.google.com/store/apps/details?id=ai.ankimcp.ankidroid", "outbound-ankidroid"],
+      ["github.com/ankimcp", "outbound-github"],
+    ];
+
+    function outboundEvent(a) {
+      var target = a.host + a.pathname + a.search;
+      for (var i = 0; i < OUTBOUND_EVENTS.length; i++) {
+        if (target.indexOf(OUTBOUND_EVENTS[i][0]) === 0) return OUTBOUND_EVENTS[i][1];
+      }
+      return "outbound-link";
+    }
+
+    function tagElements() {
+      var links = document.querySelectorAll("a[href]");
+      for (var i = 0; i < links.length; i++) {
+        var a = links[i];
+        var isWebLink = a.protocol === "http:" || a.protocol === "https:";
+        if (!isWebLink || a.host === location.host) continue;
+        if (a.hasAttribute("data-umami-event")) continue;
+        a.setAttribute("data-umami-event", outboundEvent(a));
+        a.setAttribute("data-umami-event-url", a.href);
+      }
+      var copyButtons = document.querySelectorAll(".hextra-code-copy-btn");
+      for (var j = 0; j < copyButtons.length; j++) {
+        copyButtons[j].setAttribute("data-umami-event", "code-copy");
+      }
+    }
+    document.addEventListener("DOMContentLoaded", tagElements);
+
+    // Tabs are tracked by hand instead of by attribute: the deep-link script
+    // above clicks a tab programmatically, and only a real click should count.
+    document.addEventListener("click", function (e) {
+      if (!e.isTrusted || !window.umami) return;
+      var toggle = e.target.closest && e.target.closest(".hextra-tabs-toggle");
+      if (toggle) {
+        window.umami.track("tab-select", { tab: toggle.textContent.trim() });
+      }
+    });
+  })();
+</script>
+
 <!-- Performance hints for external resources -->
 <link rel="preconnect" href="https://analytics.anatoly.dev">
 <link rel="dns-prefetch" href="https://analytics.anatoly.dev">

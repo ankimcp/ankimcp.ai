@@ -30,7 +30,7 @@ We use [Umami](https://umami.is), a privacy-focused, self-hosted analytics platf
 - Page views and referrer URLs
 - Browser type and operating system
 - Country-level location (from IP, which is not stored)
-- Clicks on certain buttons, such as "Get Started"
+- Clicks on certain buttons and links: for example "Get Started", a pricing plan button, a link that leads to another website (we record which link), the copy button on a code example, or a tab in a guide
 - For a sample of visits, heatmap data: where on the page people click, how far they scroll, the page address, the page and window size, and the time
 
 Umami **does not use cookies** and does not track users across sites. Heatmap data is linked to an anonymous visit, not to your name, email, or account. It does not include the content of the page or anything you type. We do not record replays of your visit.
