@@ -158,9 +158,9 @@ params:
   affonsoProgramId: ""
 
   banner:
-    key: 'maintenance-2026-12-19-in-progress'
+    key: 'release-addon-v0.42.0'
     message: |
-      🛠️ **Maintenance in progress** until about 11:00 UTC — all AnkiMCP services are unavailable. [Status page →](https://status.ankimcp.ai/)
+      🆕 **Add-on 0.42.0: decks up to 10 levels deep** — after updating, refresh the tools list in Claude or ChatGPT so your AI sees the change. [How to refresh →](/blog/v0.42.0-nested-decks-release/#refresh-the-tools-list)
 
   analytics:
     umami:
