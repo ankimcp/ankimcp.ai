@@ -14,6 +14,13 @@
     "ankimcp-temp": {
       "type": "http",
       "url": "https://tunnel.ankimcp.ai/mcp"
+    },
+    "wh-umami": {
+      "type": "http",
+      "url": "https://umami.wh.anatoly.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${WH_UMAMI_MCP_AUTH}"
+      }
     }
   }
 }
