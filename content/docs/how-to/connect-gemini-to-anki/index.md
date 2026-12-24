@@ -17,6 +17,8 @@ sitemap_priority: 0.8
 
 **Connect Gemini to Anki with the AnkiMCP add-on's built-in tunnel, so Gemini can read your decks and build cards from your browser.**
 
+{{< course-video "b3" >}}
+
 Gemini runs in the cloud, so it can't see Anki on your computer. The AnkiMCP **add-on** fixes this. It runs inside Anki and, with one click, gives your collection a secure public web address that Gemini can reach. You turn on the tunnel, sign in once, and add the address to Gemini as a custom app.
 
 ## What you need

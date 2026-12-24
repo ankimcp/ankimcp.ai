@@ -15,6 +15,10 @@ sitemap_priority: 0.8
 
 **Para colocar uma imagem no Anki, cole a foto em um campo do editor do Anki ou use o botão de anexar do editor. Com uma IA conectada, você pode pular tudo isso: diga à IA onde está a imagem, e ela monta o card para você.**
 
+Prefere assistir? O vídeo abaixo está em inglês.
+
+{{< course-video "c4" >}}
+
 Este guia mostra os dois caminhos de como adicionar imagem no Anki: o jeito padrão do Anki, para um ou dois cards, e o jeito com IA, quando você quer que os flashcards com imagem sejam montados para você.
 
 ## O jeito padrão do Anki (sem add-on)

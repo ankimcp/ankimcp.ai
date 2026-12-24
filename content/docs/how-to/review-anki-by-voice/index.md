@@ -19,6 +19,8 @@ sitemap_priority: 0.8
 
 **Review your Anki cards by voice while you walk, drive, or ride the train. Start a voice chat in Grok, ChatGPT, or Claude, say which deck to review, answer each card out loud, and rate it by voice. Anki records the reviews as if you'd done them at your desk.**
 
+{{< course-video "c3" >}}
+
 This works in **Grok**, **ChatGPT**, and **Claude**. All three run the AnkiMCP connector inside voice mode, so they can pull your due cards, read them to you, and save your ratings while your phone stays in your pocket. One catch in ChatGPT: only the **Standard** and **Advanced** voice models call connectors. The **Live** model doesn't, so pick one of the other two before you start.
 
 ## What you need

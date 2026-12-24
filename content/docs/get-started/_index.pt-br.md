@@ -6,6 +6,10 @@ weight: 1
 
 Chegou agora no AnkiMCP? Existem **três formas de usar** a ferramenta. Escolha a que combina com você — depois dá para misturar as três.
 
+Prefere assistir? Comece por este tour de três minutos (em inglês) ou veja o [curso em vídeo](/docs/video-course/) completo (em inglês).
+
+{{< course-video "a1" >}}
+
 ## 1. Conecte uma IA ao seu Anki local (grátis)
 
 Mantenha o Anki no seu próprio computador e deixe um assistente de IA criar e revisar cards para você. É **gratuito e de código aberto**, e você pode conectar pelo add-on ou pela ferramenta de linha de comando.

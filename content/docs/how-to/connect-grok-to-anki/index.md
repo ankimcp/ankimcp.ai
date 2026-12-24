@@ -16,6 +16,8 @@ sitemap_priority: 0.8
 
 **Connect Grok to Anki with the AnkiMCP add-on's built-in tunnel, so Grok can read your decks and build cards from your browser.**
 
+{{< course-video "b4" >}}
+
 Grok runs in the cloud, so it can't see Anki on your computer. The AnkiMCP **add-on** fixes this. It runs inside Anki and, with one click, gives your collection a secure public web address that Grok can reach. You turn on the tunnel, sign in once, and add the address to Grok as a custom connector.
 
 ## What you need

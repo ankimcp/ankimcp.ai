@@ -18,6 +18,10 @@ sitemap_priority: 0.8
 
 **O Hosted Anki é o app do Anki de verdade rodando na nuvem, nos servidores do AnkiMCP — o seu Anki, hospedado para você. O seu assistente de IA alcança ele a qualquer hora, de qualquer lugar, sem o seu computador estar ligado.**
 
+Prefere assistir? O vídeo abaixo está em inglês.
+
+{{< course-video "e1" >}}
+
 {{< zoom-image src="hosted-anki-overview.png" alt="Hosted Anki aberto na visão Anki Instance do painel: o app do Anki de verdade rodando em um acesso remoto dentro do navegador, mostrando a lista de baralhos com os baralhos German e Python e a janela Painel (Browse) com um card de vocabulário de alemão (der Schlüssel — the key), com o botão On da instância e o controle Back to instance no topo." width="740" caption="O Anki de verdade, rodando na nuvem, dentro do seu navegador — clique para ampliar" >}}
 
 ## O que é

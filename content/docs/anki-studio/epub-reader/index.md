@@ -16,6 +16,8 @@ draft: false
 
 **The EPUB Reader lets you read an ebook in your dashboard and work through it with your AI.** You highlight, add notes, and bookmark as you read. Your AI reads the same book, finds passages for you, adds its own marks next to yours, and makes cards from them.
 
+{{< course-video "d7" >}}
+
 ## The short version
 
 Each book lives in an **EPUB project**: a folder in your [Media Library](/docs/anki-studio/media-library/) that holds the book and the pictures you save from it. You open the project, and the book opens in a full-screen reader.

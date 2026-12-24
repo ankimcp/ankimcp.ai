@@ -17,6 +17,8 @@ draft: false
 
 {{< zoom-image src="media-library-overview.png" alt="The Media Library in Anki Studio: a folder tree on the left with animals, flowers and plants folders under My files, the file grid showing owl.png in the animals folder, and the details panel on the right with the image preview, its type, size and date, a Share button for a temporary download link, tags, a description field and an Edit button. The bottom of the tree shows storage used: 882.6 KB of 1.0 GB." width="740" caption="Folders, files, and the details panel — click to enlarge" >}}
 
+{{< course-video "d4" >}}
+
 ## What it's for
 
 Media that only lives on your computer is invisible to your AI, and media buried inside old cards is hard to find and reuse. The library fixes both.

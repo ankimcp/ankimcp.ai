@@ -19,6 +19,8 @@ AnkiMCP for AnkiDroid is an Android app that connects your AI assistant to [Anki
 **Now on Google Play:** [get AnkiMCP for AnkiDroid](https://play.google.com/store/apps/details?id=ai.ankimcp.ankidroid). The app is in early access, so features may change, and it may not work on every device or AnkiDroid version.
 {{< /callout >}}
 
+{{< course-video "e2" >}}
+
 ## How it works
 
 The app runs next to AnkiDroid and talks to it through AnkiDroid's official API. There are two ways to reach it:

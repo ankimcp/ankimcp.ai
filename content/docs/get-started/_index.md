@@ -6,6 +6,10 @@ weight: 1
 
 New to AnkiMCP? There are **three ways to use it**. Pick the one that fits you — you can always mix and match later.
 
+Prefer to watch? Start with this three-minute tour, or see the whole [video course](/docs/video-course/).
+
+{{< course-video "a1" >}}
+
 ## 1. Connect an AI to your local Anki (free)
 
 Keep Anki on your own computer and let an AI assistant create and review cards for you. It's **free and open source**, and you can connect with either the add-on or the command-line tool.

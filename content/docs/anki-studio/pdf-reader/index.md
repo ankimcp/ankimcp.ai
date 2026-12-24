@@ -18,6 +18,8 @@ draft: false
 
 {{< zoom-image src="pdf-reader-overview.jpg" alt="The PDF Reader in Anki Studio: on the left, the PDF's table of contents; in the middle, page 24 of a biology textbook with the Classification Levels paragraph highlighted in yellow and a red rectangle drawn around the taxonomy diagram; on top, the reader toolbar with Bookmark, Capture page, Capture area and Fullscreen, the title 'Biology-2E — Biology2e-part2-of-3.pdf', and Minimize and Close; on the right, the side pane on the Annotations tab listing the highlight and the rectangle with their comments, next to Bookmarks (1) and Captures (2)." width="740" caption="A highlighted paragraph and a boxed diagram, listed in the side pane — click to enlarge" >}}
 
+{{< course-video "d6" >}}
+
 ## The short version
 
 Each PDF lives in a **PDF project**: a folder in your [Media Library](/docs/anki-studio/media-library/) that holds the PDF and the images you save from it. You open the project, and the PDF opens in a full-screen reader with tools for highlighting, notes, bookmarks, and captures.

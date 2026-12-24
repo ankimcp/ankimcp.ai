@@ -18,6 +18,8 @@ draft: false
 
 {{< zoom-image src="video-player-overview.jpg" alt="The Video Player in Anki Studio: a maths lecture paused at 4:19 of 5:13, with a subtitle line shown over the blackboard; on top, the toolbar with Open video, Open subtitles, Undo and Redo, and the title 'equation for curvature — 6C Second equation for curvature on the blackboard'; under the video, Bookmark, play, the time, a 1x speed picker and Fullscreen, then the drawing tools — rectangle, freehand, text, arrow, ellipse — plus Capture, Mark span and Delete; below, the timeline with lanes for Ranges, Bookmarks, Shapes, Freehand and the Waveform, a Subtitles lane showing 81 cues, and an Overview strip; on the right, the side pane on the Bookmarks tab with one bookmark at 1:00.7 titled 'Important part'." width="740" caption="A paused lecture with its subtitle, the drawing tools, the waveform timeline and one bookmark — click to enlarge" >}}
 
+{{< course-video "d8" >}}
+
 ## The short version
 
 Each video lives in a **video project** — a folder in your [Media Library](/docs/anki-studio/media-library/) that Studio knows belongs to the player. You open the project, pick the video file from your computer, and watch. While you watch you can bookmark moments, mark a span of time, draw on the frame, and save still images called **captures**. Add a subtitle file and you also get a searchable transcript.

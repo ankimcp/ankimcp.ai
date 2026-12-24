@@ -18,6 +18,8 @@ draft: false
 
 Anki Studio is AnkiMCP's cloud side: features your AI reaches through a single **Studio MCP endpoint**, separate from the tunnel that connects it to the Anki on your computer.
 
+{{< course-video "d1" >}}
+
 The two connections do different jobs:
 
 - **The tunnel reaches your local Anki** — your real decks and cards, on your machine. See [Add-on vs CLI](/docs/concepts/add-on-vs-cli/) for the two ways to open it.

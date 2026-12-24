@@ -16,6 +16,8 @@ aliases:
 
 **To add an image to an Anki card, paste it into a field in Anki's editor, or use the editor's attach button. With AI connected, you can skip that: tell the AI where the image is, and it builds the card for you.**
 
+{{< course-video "c4" >}}
+
 This guide shows both: the standard Anki way for one or two cards, and the AI way when you want picture flashcards built for you.
 
 ## The standard Anki way (no add-on needed)

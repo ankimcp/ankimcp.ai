@@ -19,6 +19,8 @@ draft: false
 
 {{< zoom-image src="sandbox-overview.png" alt="The Sandbox in Anki Studio: on the left, a live preview of a rendered card comparing Cactus vs Succulent with icons, fact lists and a one-line summary; on the right, the HTML / CSS / JS / Template editor tabs with the card's fields — Question, LeftIcon, LeftName, LeftFacts — and on top, the card chips for the session with Add card and Clear sandbox buttons." width="740" caption="A card rendered live next to its fields and templates — click to enlarge" >}}
 
+{{< course-video "d2" >}}
+
 ## The idea in one paragraph
 
 Making good Anki cards with an AI has an awkward gap: the AI writes HTML it can't see, and you see cards you didn't write. The sandbox closes the gap with one shared, live workspace. You and your AI are editing the same draft at the same time — the AI works through its Studio tools, you work in the dashboard, and every change shows up on the other side almost at once. The preview isn't an imitation: it renders your note type's real styling, template, and scripts the same way Anki does.

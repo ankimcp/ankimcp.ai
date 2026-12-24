@@ -15,6 +15,10 @@ sitemap_priority: 0.8
 
 **Conecte o ChatGPT ao Anki com o túnel embutido no add-on do AnkiMCP, para que o ChatGPT leia seus baralhos e crie cards direto do navegador.**
 
+Prefere assistir? O vídeo abaixo está em inglês.
+
+{{< course-video "b2" >}}
+
 O ChatGPT roda na nuvem, então ele não enxerga o Anki no seu computador. O **add-on** do AnkiMCP resolve isso. Ele roda dentro do Anki e, com um clique, dá à sua coleção um endereço web público e seguro que o ChatGPT consegue acessar. Você liga o túnel, entra na sua conta uma vez e cola o endereço no ChatGPT.
 
 ## O que você precisa

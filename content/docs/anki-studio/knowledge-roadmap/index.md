@@ -19,6 +19,8 @@ draft: false
 
 {{< zoom-image src="roadmap-overview.png" alt="The Knowledge Roadmap in Anki Studio: a Python roadmap with a spine of main topics like Core Syntax, Data Structures and Functions, surrounding subtopics with progress bars, mastery percentages and due counts, and the Node details panel showing the root topic mapped to the Python deck with 312 cards, 62% mastered and 34 due today." width="740" caption="A Python roadmap mapped to a real deck — click to enlarge" >}}
 
+{{< course-video "d3" >}}
+
 ## The deck was a black box. Now it isn't.
 
 Anki has an old, quiet problem: **a deck is write-only memory.** You pour cards in, and the only interface back is the daily grind of reviews. After six months you have two thousand cards — and no way to *see* what you know. Which areas are solid? Which are quietly decaying? Where are the gaps? The deck can't tell you. You created it, and then it became a black box.

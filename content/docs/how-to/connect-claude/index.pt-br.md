@@ -22,6 +22,10 @@ toc: false
 
 **Conecte o Anki ao Claude em cerca de 5 minutos, para que o Claude possa ler os seus baralhos e criar cards para você. Escolha o caminho que combina com o lugar onde você usa o Claude: a web, o app para desktop ou o Claude Code no seu terminal.**
 
+Prefere assistir? O vídeo abaixo está em inglês.
+
+{{< course-video "b1" >}}
+
 {{< callout type="info" >}}
 **Configure o caminho Web uma vez e você tem o Claude em todo lugar.** O túnel embutido do add-on AnkiMCP liga o conector à sua conta do Claude, e não a um app específico. Então essa configuração única também alcança o **Claude no seu celular** e o **Claude Code** — em qualquer lugar onde você entre na sua conta do Claude. Resumindo: configure o caminho Web uma vez e ele também funciona no celular e no Claude Code. Se você quer o Anki dentro do Claude em mais de um dispositivo, comece pela aba **Claude Web** abaixo.
 {{< /callout >}}

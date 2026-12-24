@@ -1,0 +1,25 @@
+# AnkiMCP video course on YouTube. To replace a lesson with a new upload, change its id here.
+playlist: PLcyUFnUQF0t8
+lessons:
+  a1: { id: "_udN6FC10Kg", title: "Anki + AI: what you get" }
+  a2: { id: "pe1ij3V-ZZE", title: "Install the AnkiMCP add-on" }
+  a3: { id: "V7y6JlFIrp0", title: "Create an account and turn on the tunnel" }
+  b1: { id: "LgzpT-90vh4", title: "Connect Claude to Anki" }
+  b2: { id: "k6oowaZiAeE", title: "Connect ChatGPT to Anki" }
+  b3: { id: "uw7_v5oFJJw", title: "Connect Gemini to Anki" }
+  b4: { id: "lA-_SRGlpw0", title: "Connect Grok to Anki" }
+  b5: { id: "nU0QH3D21uI", title: "Connect Claude Code to Anki" }
+  c1: { id: "9o8utISuqKc", title: "Create Anki cards from your notes" }
+  c2: { id: "d3feOuwYjJ4", title: "Review Anki cards with an AI tutor" }
+  c3: { id: "_tZWTSVrtC0", title: "Review Anki by voice" }
+  c4: { id: "TKLqgDsVwoo", title: "Add images to Anki cards" }
+  d1: { id: "fgc5nNuYbTs", title: "What Anki Studio is" }
+  d2: { id: "RvmtywGNnZQ", title: "The Sandbox: draft cards before they reach your deck" }
+  d3: { id: "g4RVMyTi6KA", title: "The Knowledge Roadmap" }
+  d4: { id: "l79tcQHu9Uw", title: "The Media Library" }
+  d5: { id: "BaWMH23HFL8", title: "Text to Speech: audio for your cards" }
+  d6: { id: "l6_umXPo9pw", title: "The PDF Reader: from a PDF to cards" }
+  d7: { id: "LYVvREKow5Y", title: "The EPUB Reader: from an ebook to cards" }
+  d8: { id: "gDMqISBQRjM", title: "The Video Player: from a lecture to cards" }
+  e1: { id: "MgF0KQZ0ud4", title: "Hosted Anki: your Anki without your computer" }
+  e2: { id: "fHTzEvq3iGs", title: "AnkiDroid: AnkiMCP on your phone" }

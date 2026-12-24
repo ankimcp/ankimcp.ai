@@ -24,6 +24,8 @@ aliases:
 
 **Connect Anki to Claude in about 5 minutes, so Claude can read your decks and build cards for you. Pick the path that matches where you use Claude: the web, the desktop app, or Claude Code in your terminal.**
 
+{{< course-video "b1" >}}
+
 {{< callout type="info" >}}
 **Set up the Web path once and you get Claude everywhere.** The AnkiMCP add-on's built-in tunnel ties the connector to your Claude account, not to one app. So that single setup also reaches **Claude on your phone** and **Claude Code** — anywhere you sign in to Claude. In short: set up the Web path once, and it also works on mobile and in Claude Code. If you want Anki in Claude on more than one device, start with the **Claude Web** tab below.
 {{< /callout >}}

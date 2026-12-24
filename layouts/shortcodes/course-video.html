@@ -1,0 +1,18 @@
+{{- /* A lesson of the video course, from data/course.yaml. Usage: course-video shortcode with the lesson slot, e.g. "b1". */ -}}
+{{- $slot := lower (.Get 0) -}}
+{{- $lesson := index hugo.Data.course.lessons $slot -}}
+{{- if not $lesson -}}
+  {{- errorf "course-video: unknown lesson %q in %s" $slot .Position -}}
+{{- end -}}
+<figure class="course-video" style="margin: 1.5rem 0;">
+  <div style="position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #1a2550;">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/{{ $lesson.id }}?list={{ hugo.Data.course.playlist }}&amp;rel=0"
+      title="{{ upper $slot }} · {{ $lesson.title }}"
+      loading="lazy"
+      style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;"
+      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen></iframe>
+  </div>
+</figure>

@@ -18,6 +18,8 @@ draft: false
 
 {{< zoom-image src="text-to-speech-overview.png" alt="Text to Speech in Anki Studio: on the left, the generation panel with a credits bar reading 157 of 3000 monthly credits used, language and voice pickers set to English (United States) and Adam Multilingual, rate and pitch sliders, the text 'Good morning!' and a Generate button with its cost estimate — 13 credits, 2843 remaining; in the middle, the Text to Speech folder in the media library with two generated mp3 files; on the right, the details panel for good-morning-cad870.mp3 with an audio player, its type, size and date, a Share button, the tts tag, and the auto-filled description recording the language, voice, style, rate, pitch and source text." width="740" caption="The generation panel, your generated files, and the details Studio fills in for you — click to enlarge" >}}
 
+{{< course-video "d5" >}}
+
 ## The short version
 
 Studio gives your AI three text-to-speech tools. Together they answer three questions: which voices exist, how much you can spend, and please make this audio. The audio is made by Microsoft Azure's neural voices — the same kind of natural, human-sounding voices you hear in modern narration.
