@@ -73,7 +73,7 @@ O seu Hosted Anki tem **35 GB de armazenamento**. Isso vale para tudo o que fica
 
 Quando o armazenamento enche, nada é apagado, mas o seu Hosted Anki não consegue salvar mais nada. A sincronização de mídia com o AnkiWeb para com o erro "No space left on device" até você liberar espaço.
 
-Uma coleção de mídia muito grande no AnkiWeb pode não caber. Para liberar espaço, abra o acesso remoto e use **Ferramentas (Tools) → Verificar mídia (Check Media)** no Anki para remover os arquivos sem uso, ou apague os baralhos de que você não precisa.
+Uma coleção de mídia muito grande no AnkiWeb pode não caber. Para comparar, o desenvolvedor do Anki [pede](https://forums.ankiweb.net/t/will-a-media-collection-of-400gb-hurt-on-win10-pc/38212/6) (em inglês) que as pessoas mantenham em cerca de 10 GB o que sincronizam pelo AnkiWeb. Para liberar espaço, abra o acesso remoto e use **Ferramentas (Tools) → Verificar mídia (Check Media)** no Anki para remover os arquivos sem uso, ou apague os baralhos de que você não precisa.
 
 ## Apagar o seu Hosted Anki
 

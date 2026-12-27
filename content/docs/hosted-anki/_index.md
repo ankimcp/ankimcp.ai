@@ -73,7 +73,7 @@ Your hosted Anki has **35 GB of storage**. That covers everything in it: your co
 
 When the storage is full, nothing is deleted, but your hosted Anki can't save anything new. Syncing media from AnkiWeb stops with a "No space left on device" error until you free some space.
 
-A very large media collection on AnkiWeb may not fit. To free space, open the remote desktop and run **Tools → Check Media** in Anki to remove unused files, or delete decks you don't need.
+A very large media collection on AnkiWeb may not fit. For comparison, Anki's developer [asks people](https://forums.ankiweb.net/t/will-a-media-collection-of-400gb-hurt-on-win10-pc/38212/6) to keep what they sync through AnkiWeb to about 10 GB. To free space, open the remote desktop and run **Tools → Check Media** in Anki to remove unused files, or delete decks you don't need.
 
 ## Deleting your hosted Anki
 
