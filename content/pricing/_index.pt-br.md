@@ -111,6 +111,7 @@ O [add-on](https://ankiweb.net/shared/info/124672614) e a [CLI](https://github.c
 | [Mapas de conhecimento](/docs/anki-studio/knowledge-roadmap/) | 1 | Ilimitados | Ilimitados |
 | Armazenamento na [biblioteca de mídia](/docs/anki-studio/media-library/) | 30 MB | 1 GB | 3 GB |
 | [Hosted Anki](/pt-br/docs/hosted-anki/) na nossa nuvem | — | — | ✓ |
+| [Armazenamento do Hosted Anki](/pt-br/docs/hosted-anki/#limite-de-armazenamento) | — | — | 35 GB |
 | Acesso remoto ao seu Anki no navegador | — | — | ✓ |
 
 ## Por que a parte local é grátis — e continua grátis

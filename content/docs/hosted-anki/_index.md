@@ -67,6 +67,14 @@ The platform **never stores your AnkiWeb password**. To sync your hosted Anki wi
 
 Your login survives restarts and sleep. It is wiped only when you delete your hosted Anki.
 
+## Storage limit
+
+Your hosted Anki has **35 GB of storage**. That covers everything in it: your collection, your media files (images and audio), and your add-ons. Media takes almost all of the space in practice.
+
+When the storage is full, nothing is deleted, but your hosted Anki can't save anything new. Syncing media from AnkiWeb stops with a "No space left on device" error until you free some space.
+
+A very large media collection on AnkiWeb may not fit. To free space, open the remote desktop and run **Tools → Check Media** in Anki to remove unused files, or delete decks you don't need.
+
 ## Deleting your hosted Anki
 
 Deleting your hosted Anki is **permanent**: the hosted device and all data stored on it are destroyed. This is why the backup advice at the top of this page matters.

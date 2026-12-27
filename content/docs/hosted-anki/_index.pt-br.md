@@ -67,6 +67,14 @@ A plataforma **nunca guarda a sua senha do AnkiWeb**. Para sincronizar o seu Hos
 
 O seu login continua valendo depois de reinícios e hibernações. Ele só é apagado quando você apaga o seu Hosted Anki.
 
+## Limite de armazenamento
+
+O seu Hosted Anki tem **35 GB de armazenamento**. Isso vale para tudo o que fica nele: a sua coleção, os seus arquivos de mídia (imagens e áudios) e os seus add-ons. Na prática, a mídia ocupa quase todo o espaço.
+
+Quando o armazenamento enche, nada é apagado, mas o seu Hosted Anki não consegue salvar mais nada. A sincronização de mídia com o AnkiWeb para com o erro "No space left on device" até você liberar espaço.
+
+Uma coleção de mídia muito grande no AnkiWeb pode não caber. Para liberar espaço, abra o acesso remoto e use **Ferramentas (Tools) → Verificar mídia (Check Media)** no Anki para remover os arquivos sem uso, ou apague os baralhos de que você não precisa.
+
 ## Apagar o seu Hosted Anki
 
 Apagar o seu Hosted Anki é **definitivo**: o aparelho hospedado e todos os dados guardados nele são destruídos. É por isso que o conselho de backup no topo desta página importa.

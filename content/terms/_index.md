@@ -6,7 +6,7 @@ sitemap_priority: 0.3
 
 ## Terms of Service
 
-**Effective Date:** October 24, 2026
+**Effective Date:** December 27, 2026
 
 {{< callout type="info" >}}
 **The short version.** This summary is for convenience only — the full Terms below are what applies.
@@ -174,6 +174,7 @@ Hosted Anki is a feature available on the Pro tier. It runs a copy of the Anki d
 
 - **Best-effort availability.** Hosted Anki is offered on a best-effort basis. We may change, limit, or discontinue it, and availability, performance, and features are not guaranteed.
 - **Cloud hosting of your collection.** When you use Hosted Anki, your Anki collection and media files are stored on persistent storage on AnkiMCP's servers so that your hosted instance can run and be reached by your AI. You retain ownership of this content; we store it solely to operate the feature for you.
+- **Storage limit.** Each hosted instance has a storage limit (currently 35 GB) that covers everything stored in it: your collection, your media files, and your add-ons. When an instance reaches the limit we do not delete your data, but the instance cannot store more, and operations that need more space, such as syncing media, will fail until you free space. We are not obliged to raise the limit for an individual account.
 - **Sleep and wake.** To conserve resources, a hosted instance is stopped ("sleeps") after a period of inactivity and is started again automatically on your next request. Waking a sleeping instance takes time (typically tens of seconds), during which requests may be delayed or fail.
 - **Precedence over local Anki.** While you have a running hosted instance, it takes precedence over any locally connected Anki installation for the purposes of routing your AI's requests.
 - **AnkiWeb sync.** Hosted Anki supports syncing with AnkiWeb, but you sign in to AnkiWeb yourself from within the remote desktop session. We do **not** store, request, or have access to your AnkiWeb password.

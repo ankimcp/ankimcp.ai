@@ -111,6 +111,7 @@ The [add-on](https://ankiweb.net/shared/info/124672614) and the [CLI](https://gi
 | [Knowledge roadmaps](/docs/anki-studio/knowledge-roadmap/) | 1 | Unlimited | Unlimited |
 | [Media library](/docs/anki-studio/media-library/) storage | 30 MB | 1 GB | 3 GB |
 | [Hosted Anki](/docs/hosted-anki/) in our cloud | — | — | ✓ |
+| [Hosted Anki storage](/docs/hosted-anki/#storage-limit) | — | — | 35 GB |
 | In-browser remote desktop to your Anki | — | — | ✓ |
 
 ## Why the local part is free — and stays free
