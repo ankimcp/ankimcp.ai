@@ -68,13 +68,15 @@ Abra o [chatgpt.com](https://chatgpt.com) no navegador.
 
 <img src="chatgpt-sidebar-plugins.png" width="740" alt="Barra lateral esquerda do ChatGPT com New chat, Scheduled, Library, Plugins e Explore. Plugins é o quarto item." />
 
-2. Procure por **Flashcards for Anki** e abra o plugin.
+2. Procure por **Flashcards for Anki** e abra o plugin. O certo mostra **By AnkiMCP.ai** embaixo do nome.
 3. Clique em **Connect**. A página de login do AnkiMCP abre em uma nova aba.
 4. O AnkiMCP pede para você **conceder acesso ao ChatGPT (Grant Access to ChatGPT)**. Entre com a mesma conta que você usou no passo 2 e clique em **Yes**.
 
 <img src="ankimcp-grant-access-chatgpt.png" width="565" alt="Página Grant Access to ChatGPT do AnkiMCP listando Offline Access, Access your Anki via the AnkiMCP tunnel (MCP), Email address, User roles e User profile, com os botões Yes e No." />
 
 5. De volta ao ChatGPT, a página do plugin mostra **Flashcards for Anki connected**. Clique em **Try in chat** para começar uma conversa com ele.
+
+<img src="chatgpt-flashcards-for-anki-plugin.png" width="582" alt="A página do plugin Flashcards for Anki no ChatGPT: o nome com By AnkiMCP.ai embaixo, os botões Settings e Try in chat e três exemplos de pedido, como Show me my Anki decks and how many cards are due." />
 
 ## Confira se funcionou
 

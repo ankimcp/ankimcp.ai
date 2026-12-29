@@ -1,5 +1,5 @@
 ---
-title: "The AnkiMCP Video Course: 22 Short Lessons, Free on YouTube"
+title: "The AnkiMCP Video Course: 23 Short Lessons, Free on YouTube"
 description: "A free video course for AnkiMCP: install the add-on, connect Claude, ChatGPT, Gemini or Grok to Anki, make and review cards with AI, and use Anki Studio."
 date: 2026-12-24
 draft: false
@@ -11,7 +11,7 @@ tags: ["video course", "tutorial", "anki studio"]
 sitemap_priority: 0.7
 ---
 
-The docs explain every step in writing. Some things are easier to follow when you watch someone do them. So there's now a **video course**: 22 short lessons that take you from installing the add-on to using Anki from your phone.
+The docs explain every step in writing. Some things are easier to follow when you watch someone do them. So there's now a **video course**: 23 short lessons that take you from installing the add-on to using Anki from your phone.
 
 It's free, and you don't need an account to watch.
 
@@ -22,14 +22,14 @@ It's free, and you don't need an account to watch.
 The course has five parts. Watch them in order, or jump to the lesson you need.
 
 - **A. Start.** What you get from Anki with AI, how to install the AnkiMCP add-on, and how to create an account and turn on the tunnel.
-- **B. Connect your AI.** One lesson each for Claude, ChatGPT, Gemini, Grok, and Claude Code.
+- **B. Connect your AI.** One lesson each for Claude, Gemini, Grok, and Claude Code, and two for ChatGPT: with the plugin and by hand.
 - **C. Daily use.** Make cards from your notes, review with an AI tutor, review by voice, and add images to cards.
 - **D. Anki Studio.** The Sandbox, the Knowledge Roadmap, the Media Library, Text to Speech, and the PDF, EPUB and video readers.
 - **E. Run Anki anywhere.** Hosted Anki and AnkiMCP for AnkiDroid.
 
 ## Where to watch
 
-- **On this site:** the [video course page](/docs/video-course/) has all 22 lessons in order, each with a link to its written guide.
+- **On this site:** the [video course page](/docs/video-course/) has all 23 lessons in order, each with a link to its written guide.
 - **On YouTube:** the same lessons are a [playlist](https://www.youtube.com/playlist?list=PLcyUFnUQF0t8).
 - **In the docs:** most guides now show their lesson near the top, so you can watch first and read after.
 

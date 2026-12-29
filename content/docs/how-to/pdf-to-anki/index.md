@@ -178,7 +178,7 @@ No, not directly. Anki imports deck files (`.apkg`) and text files, not PDFs. Yo
 Yes. Both standard routes above are free: type the cards in Anki, or have any chatbot write a Tab-separated text file and import it. AnkiMCP's add-on is free too, and the tunnel has a free tier.
 
 **Does this work with ChatGPT?**
-Yes, once ChatGPT is connected to Anki. Follow [Connect ChatGPT to Anki](/docs/how-to/connect-chatgpt-to-anki/), then attach the PDF in your chat and mention **@AnkiMCP.ai** in the same message so ChatGPT uses it to add the cards.
+Yes, once ChatGPT is connected to Anki. Follow [Connect ChatGPT to Anki](/docs/how-to/connect-chatgpt-to-anki/), then attach the PDF in your chat and mention the plugin with `@` in the same message so ChatGPT uses it to add the cards. It's **@Flashcards for Anki** if you added the plugin, or the name you chose, like **@AnkiMCP.ai** in the screenshot below, if you set it up by hand.
 
 <img src="chatgpt-pdf-prompt.png" width="700" alt="ChatGPT's message box with Pharmacology-WEB.pdf attached and a message starting with an @AnkiMCP.ai mention, asking it to find the chapter on anticoagulant drugs and create a Pharmacology::Anticoagulants deck with 12 flashcards." />
 

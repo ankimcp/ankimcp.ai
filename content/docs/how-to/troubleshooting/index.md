@@ -83,7 +83,9 @@ Claude and ChatGPT read the list of tools **once, when you connect**, and keep t
 
 <img src="claude-refresh-tools-list.png" width="640" alt="The AnkiMCP connector page in Claude's Plugins: the three-dot menu at the top right is open, showing Refresh tools list, Disconnect, and Remove. Below, the connector's read-only and write/delete tools." />
 
-**ChatGPT.** Open **Settings → Plugins**, click **AnkiMCP.ai**, scroll to **Manage app**, and click **Refresh tools**.
+**ChatGPT, with the Flashcards for Anki plugin.** There's nothing to click. OpenAI checks the plugin's tools about once a day and updates the list itself, so a new tool can take a day or so to show up after a release.
+
+**ChatGPT, set up by hand.** If you added AnkiMCP yourself as an MCP app, open **Settings → Plugins**, click **AnkiMCP.ai**, scroll to **Manage app**, and click **Refresh tools**.
 
 <img src="chatgpt-refresh-tools.png" width="640" alt="ChatGPT settings, Plugins, AnkiMCP.ai plugin page: the About section with the tunnel URL, then the Manage app section with a Refresh tools button." />
 

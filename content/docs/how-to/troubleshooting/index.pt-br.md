@@ -80,7 +80,9 @@ O Claude e o ChatGPT leem a lista de ferramentas **uma vez, quando você conecta
 
 <img src="claude-refresh-tools-list.png" width="640" alt="A página do conector AnkiMCP em Plugins no Claude: o menu de três pontos no canto superior direito está aberto, mostrando Refresh tools list, Disconnect e Remove. Abaixo, as ferramentas somente leitura e de escrita/exclusão do conector." />
 
-**ChatGPT.** Abra **Configurações (Settings) → Plugins**, clique em **AnkiMCP.ai**, role até **Gerenciar app (Manage app)** e clique em **Atualizar ferramentas (Refresh tools)**.
+**ChatGPT, com o plugin Flashcards for Anki.** Não há nada para clicar. A OpenAI verifica as ferramentas do plugin cerca de uma vez por dia e atualiza a lista sozinha, então uma ferramenta nova pode levar mais ou menos um dia para aparecer depois de um lançamento.
+
+**ChatGPT, configurado à mão.** Se você adicionou o AnkiMCP por conta própria como um app MCP, abra **Configurações (Settings) → Plugins**, clique em **AnkiMCP.ai**, role até **Gerenciar app (Manage app)** e clique em **Atualizar ferramentas (Refresh tools)**.
 
 <img src="chatgpt-refresh-tools.png" width="640" alt="Configurações do ChatGPT, Plugins, página do plugin AnkiMCP.ai: a seção About com a URL do túnel e, abaixo, a seção Manage app com o botão Refresh tools." />
 
