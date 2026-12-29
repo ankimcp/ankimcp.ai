@@ -5,7 +5,9 @@ lessons:
   a2: { id: "pe1ij3V-ZZE", title: "Install the AnkiMCP add-on" }
   a3: { id: "V7y6JlFIrp0", title: "Create an account and turn on the tunnel" }
   b1: { id: "LgzpT-90vh4", title: "Connect Claude to Anki" }
-  b2: { id: "k6oowaZiAeE", title: "Connect ChatGPT to Anki" }
+  b2: { id: "k6oowaZiAeE", title: "Connect ChatGPT to Anki by hand (MCP app)" }
+  # Second B2 lesson: "label" is the lesson number shown in the player title.
+  b2p: { id: "leZzN7mUoas", label: "B2", title: "Connect ChatGPT to Anki with the Flashcards for Anki plugin" }
   b3: { id: "uw7_v5oFJJw", title: "Connect Gemini to Anki" }
   b4: { id: "lA-_SRGlpw0", title: "Connect Grok to Anki" }
   b5: { id: "nU0QH3D21uI", title: "Connect Claude Code to Anki" }

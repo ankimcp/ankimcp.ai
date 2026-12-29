@@ -15,6 +15,8 @@ sitemap_priority: 0.7
 
 **To enable LaTeX in Anki, open Preferences, click the Review tab, and check the "Generate LaTeX images" box.** The box is off by default. Anki turned it off in version 24.06 for security reasons, and it stays off in Anki 25.09.2.
 
+{{< video id="nZtRFeYES5Y" title="Turn on LaTeX in Anki, then let AI draw the diagrams" >}}
+
 {{< callout type="info" >}}
 **Most users do not need this setting.** For math on your cards, use MathJax instead: write `\(...\)` for inline math or `\[...\]` for display math. MathJax is built into Anki (since version 2.1), works on all platforms including mobile, needs no setup, and has no security risk. Enable LaTeX images only when you need full LaTeX packages, such as `chemfig` for chemistry or `tikz` for diagrams.
 {{< /callout >}}
@@ -47,6 +49,10 @@ sitemap_priority: 0.7
 And LaTeX isn't limited to formulas — with the right packages it renders full diagrams. This card draws vector arrows with TikZ and plots a parabola, all generated as images by the same setting:
 
 <img src="latex-rendered-card.png" width="600" alt="An Anki card preview with LaTeX-rendered content: a TikZ diagram of vector arrows with magnitude and direction, and a plotted blue parabola labeled y equals x squared." />
+
+With an AI connected, you can ask for cards like this in plain words. This video shows formulas, plots, and circuits made that way:
+
+{{< video id="7_Tbv-V9xNM" title="Anki for STEM: formulas, plots and circuits from plain requests" >}}
 
 ## Why the setting is off by default
 

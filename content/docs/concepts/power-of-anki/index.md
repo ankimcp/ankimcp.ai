@@ -17,6 +17,8 @@ sitemap_priority: 0.8
 
 **Anki works because it fights how your brain forgets.** It shows you each fact right before you'd lose it. You confirm you still know it, and the next review moves further out. So you remember more while studying less.
 
+{{< video id="wNbwTnH6QJA" title="Why Anki works: the forgetting curve and spaced repetition" >}}
+
 You've felt the problem if you ever crammed for a test — studied everything in one long session — passed, then forgot it all a week later. This page explains the science in plain words, so you know why the method works.
 
 ## Why do we forget what we learn?

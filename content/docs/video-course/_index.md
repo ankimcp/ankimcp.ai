@@ -1,7 +1,7 @@
 ---
 title: "AnkiMCP Video Course: Anki with Your AI, Step by Step"
 linkTitle: "Video course"
-description: "A free video course in 22 short lessons: install AnkiMCP, connect Claude, ChatGPT, Gemini or Grok to Anki, make and review cards with AI, and use Anki Studio."
+description: "A free video course in 23 short lessons: install AnkiMCP, connect Claude, ChatGPT, Gemini or Grok to Anki, make and review cards with AI, and use Anki Studio."
 keywords:
   - anki ai video course
   - ankimcp tutorial video
@@ -12,7 +12,7 @@ weight: 1
 sitemap_priority: 0.8
 ---
 
-**Learn AnkiMCP by watching: 22 short lessons, from installing the add-on to Anki on your phone.** Each lesson takes two to five minutes. Watch them in order, or jump to the one you need. The whole course is also a [YouTube playlist](https://www.youtube.com/playlist?list=PLcyUFnUQF0t8).
+**Learn AnkiMCP by watching: 23 short lessons, from installing the add-on to Anki on your phone.** Each lesson takes two to five minutes. Watch them in order, or jump to the one you need. The whole course is also a [YouTube playlist](https://www.youtube.com/playlist?list=PLcyUFnUQF0t8).
 
 ## A. Start
 
@@ -36,9 +36,15 @@ sitemap_priority: 0.8
 
 Written guide: [Connect Claude to Anki](/docs/how-to/connect-claude/).
 
-### B2 · Connect ChatGPT
+### B2 · Connect ChatGPT by hand
 
 {{< course-video "b2" >}}
+
+Written guide: [Connect ChatGPT to Anki](/docs/how-to/connect-chatgpt-to-anki/#set-it-up-by-hand-without-the-plugin).
+
+### B2 · Connect ChatGPT with the plugin
+
+{{< course-video "b2p" >}}
 
 Written guide: [Connect ChatGPT to Anki](/docs/how-to/connect-chatgpt-to-anki/).
 

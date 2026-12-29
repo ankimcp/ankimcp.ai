@@ -1,0 +1,7 @@
+{{- /* A standalone YouTube video that is not part of the course. Usage: video shortcode with id="..." title="...". */ -}}
+{{- $id := .Get "id" -}}
+{{- $title := .Get "title" -}}
+{{- if or (not $id) (not $title) -}}
+  {{- errorf "video: id and title are required in %s" .Position -}}
+{{- end -}}
+{{- partial "video-embed.html" (dict "id" $id "title" $title) -}}

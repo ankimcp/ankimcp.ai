@@ -45,7 +45,7 @@ We want to know which campaigns and partners bring people to AnkiMCP. For that w
 You can block or delete these cookies in your browser at any time; the site works the same without them.
 
 #### Embedded Videos
-Some documentation pages show a lesson from our video course in a YouTube player. The player comes from YouTube's privacy-enhanced domain (`youtube-nocookie.com`) and loads with the page, before you press play. Loading it lets YouTube, a Google service, receive technical data such as your IP address and browser details. If you play a video, YouTube may store data in your browser and process your viewing under its own privacy policy. We don't receive information about what you watch.
+Some documentation pages show one of our videos, such as a lesson from our video course, in a YouTube player. The player comes from YouTube's privacy-enhanced domain (`youtube-nocookie.com`) and loads with the page, before you press play. Loading it lets YouTube, a Google service, receive technical data such as your IP address and browser details. If you play a video, YouTube may store data in your browser and process your viewing under its own privacy policy. We don't receive information about what you watch.
 
 #### Hosting
 This website is served through a third-party hosting provider, which may collect technical information such as IP addresses in server logs as part of operating the infrastructure.
@@ -187,7 +187,7 @@ We rely on the following third-party services:
 | Affonso (ZASolution, Germany) | Affiliate referral tracking and partner commissions | [Affonso Privacy Policy](https://affonso.io/privacy) |
 | Polar Software, Inc. (merchant of record) | Payment processing and checkout (since Sep 2026) | [Polar Privacy Policy](https://polar.sh/legal/privacy-policy) |
 | Paddle (until Sep 1, 2026) | Payment processing (historical — retains past payment data) | [Paddle Privacy Policy](https://www.paddle.com/legal/privacy) |
-| YouTube (Google) | Embedded course videos on documentation pages | [Google Privacy Policy](https://policies.google.com/privacy) |
+| YouTube (Google) | Embedded videos on documentation pages | [Google Privacy Policy](https://policies.google.com/privacy) |
 | Google Play | Payment processing for subscriptions bought in the Android app | [Google Privacy Policy](https://policies.google.com/privacy) |
 | Google Firebase (Cloud Messaging) | Push notifications that wake the Android app | [Firebase Privacy](https://firebase.google.com/support/privacy) |
 | Microsoft Azure (AI Speech) | Speech synthesis — text you submit for audio generation is processed by Microsoft Azure | [Microsoft Privacy Statement](https://privacy.microsoft.com/privacystatement) |
