@@ -34,7 +34,7 @@ sitemap_priority: 0.7
 2. Open Preferences. Windows/Linux: **Tools → Preferences**. macOS: **Anki → Preferences**.
 3. Click the **Review** tab. The checkbox sits near review settings like "Next day starts at" and "Show remaining card count."
 4. Check **Generate LaTeX images**.
-5. Click **OK**.
+5. Click **Close**.
 6. If the setting doesn't seem to apply, restart Anki.
 
 <img src="anki-preferences-latex.png" width="740" alt="Anki's Preferences window on the Review tab with the Generate LaTeX images (security risk) checkbox checked at the bottom of the Review options." />
@@ -43,8 +43,10 @@ sitemap_priority: 0.7
 
 ## Check it worked
 
-1. Create a card with this in a field: `[latex]\sum_{k=1}^{\infty}\frac{1}{k}[/latex]`
+1. Create a card with this in a field: `[latex]$\displaystyle \sum_{k=1}^{\infty} \frac{1}{k}$[/latex]`
 2. Preview the card. You should see the formula as a rendered image.
+
+The `$` signs matter. `[latex]` starts in plain text mode, so a formula without them fails with "Error executing latex."
 
 And LaTeX isn't limited to formulas — with the right packages it renders full diagrams. This card draws vector arrows with TikZ and plots a parabola, all generated as images by the same setting:
 
@@ -78,6 +80,14 @@ The setting only affects the `[latex]...[/latex]` tags and their shortcuts `[$].
 2. Select your note type and click **Options**.
 3. Edit the **Header** and **Footer** fields. The Header holds the LaTeX preamble. The default loads `amsmath` and `amssymb` for math symbols. Add packages here — for example `chemfig` for chemistry, `tikz` for diagrams, or `musicography` for musical notation.
 4. Optional: check **Create scalable images with dvisvgm** to get SVG images instead of PNG. SVGs stay sharp at any size and are usually smaller files. Note: AnkiDroid versions before 2.9 cannot show SVG.
+
+**Drawing with TikZ, chemfig, pgfplots, or circuitikz?** With the default PNG images, the lines of a drawing can go missing. To fix it, check **Create scalable images with dvisvgm** and add this line to the Header, before `\usepackage{tikz}`:
+
+```latex
+\def\pgfsysdriver{pgfsys-dvisvgm.def}
+```
+
+This was tested on Anki 26.11 with TeX Live 2025 on macOS.
 
 ## Fix common problems
 
