@@ -43,6 +43,7 @@ Every key, at its default value:
   "cors_expose_headers": ["mcp-protocol-version"],
   "disabled_tools": [],
   "enabled_destructive_tools": [],
+  "enabled_opt_in_tools": [],
   "max_notes_per_batch": 100,
   "tunnel_server_url": "wss://tunnel.ankimcp.ai",
   "tunnel_client_id": "ankimcp-cli",
@@ -50,6 +51,8 @@ Every key, at its default value:
   "media_import_dir": "",
   "media_allowed_types": [],
   "media_allowed_hosts": [],
+  "media_max_download_mb": 50,
+  "media_download_timeout_seconds": 20,
   "show_settings_menu_item": true,
   "show_toolbar_indicator": true,
   "show_sync_tooltip": true,
@@ -74,6 +77,7 @@ You don't need to include every key. Anything you leave out uses its default, an
 | [`cors_expose_headers`](#cors_expose_headers) | array of strings | `["mcp-protocol-version"]` |
 | [`disabled_tools`](#disabled_tools) | array of strings | `[]` |
 | [`enabled_destructive_tools`](#enabled_destructive_tools) | array of strings | `[]` |
+| [`enabled_opt_in_tools`](#enabled_opt_in_tools) | array of strings | `[]` |
 | [`max_notes_per_batch`](#max_notes_per_batch) | integer | `100` |
 | [`tunnel_server_url`](#tunnel_server_url) | string | `"wss://tunnel.ankimcp.ai"` |
 | [`tunnel_client_id`](#tunnel_client_id) | string | `"ankimcp-cli"` |
@@ -81,6 +85,8 @@ You don't need to include every key. Anything you leave out uses its default, an
 | [`media_import_dir`](#media_import_dir) | string | `""` |
 | [`media_allowed_types`](#media_allowed_types) | array of strings | `[]` |
 | [`media_allowed_hosts`](#media_allowed_hosts) | array of strings | `[]` |
+| [`media_max_download_mb`](#media_max_download_mb) | number | `50` |
+| [`media_download_timeout_seconds`](#media_download_timeout_seconds) | number | `20` |
 | [`show_settings_menu_item`](#show_settings_menu_item) | boolean | `true` |
 | [`show_toolbar_indicator`](#show_toolbar_indicator) | boolean | `true` |
 | [`show_sync_tooltip`](#show_sync_tooltip) | boolean | `true` |
@@ -170,34 +176,49 @@ Extra MIME types accepted for media import, beyond the built-in image/audio/vide
 
 Hosts or IPs allowed to bypass private-network blocking when importing media from a URL, e.g. `["192.168.1.50", "my-nas.local"]`. → [Full explanation](/docs/concepts/remote-access-security/)
 
+### `media_max_download_mb`
+
+`number` — default `50`
+
+The largest file, in MB, that your AI can import from a URL.
+
+### `media_download_timeout_seconds`
+
+`number` — default `20`
+
+The total time an import from a URL may take, redirects included. Keep it below 25 if you connect through the tunnel: the tunnel stops waiting after 25 seconds, so your AI would report a failure even though the file may still be saved.
+
 ## Tool filtering
 
 ### `disabled_tools`
 
 `array of strings` — default `[]`
 
-Hides specific tools or actions from AI clients. Two reasons to use it: fewer tools means fewer tokens spent describing them on every request, and you may simply not want an assistant able to do certain things.
+Hides specific tools from AI clients. Two reasons to use it: fewer tools means fewer tokens spent describing them on every request, and you may simply not want an assistant able to do certain things.
 
 ```json
 {
   "disabled_tools": [
     "sync",
-    "card_management:bury",
-    "card_management:unbury"
+    "card_bury",
+    "card_unbury"
   ]
 }
 ```
 
-The syntax has exactly two forms:
+Each entry is the exact name of a tool. `"sync"` removes the sync tool, `"delete_deck"` stops your AI from deleting decks.
 
-| Entry | Effect |
-|---|---|
-| `"tool_name"` | Disables the entire tool. `"sync"` removes the sync tool. |
-| `"tool_name:action"` | Disables one action inside a [multi-action tool](../tools/#multi-action-tools). `"card_management:bury"` removes only burying; the rest of `card_management` stays. |
-
-Disabled entries are stripped from the MCP schema completely — AI clients never see them, so a client cannot call them by mistake. Typos in tool or action names produce console warnings rather than silently doing nothing.
+Disabled tools are stripped from the MCP schema completely — AI clients never see them, so a client cannot call them by mistake. Typos in tool names produce console warnings rather than silently doing nothing.
 
 See the [tool reference](../tools/) for the full list of valid names.
+
+#### Old tool names
+
+Version 0.40.0 split four multi-action tools into one tool per action: `card_management` became `card_*`, `tag_management` became `tag_*`, `filtered_deck` became `filtered_deck_*`, and `model_fields` became `model_field_*`. Entries you wrote before that keep working, with a console warning that names the replacement:
+
+- `"card_management:bury"` does the same as `"card_bury"`. This form works in all three tool lists, so `"model_fields:remove"` still opts in `model_field_remove`.
+- `"card_management"` on its own in `disabled_tools` hides every `card_*` tool.
+- An old name on its own in `enabled_destructive_tools` or `enabled_opt_in_tools` opts in nothing.
 
 ### `enabled_destructive_tools`
 
@@ -209,24 +230,47 @@ The opt-in allowlist for **destructive** tools — high-risk operations that are
 {
   "enabled_destructive_tools": [
     "change_note_type",
-    "model_fields:remove"
+    "model_field_remove"
   ]
 }
 ```
 
-Currently there are exactly two destructive entries:
+Currently there are exactly two destructive tools:
 
-| Entry | What opting in allows |
+| Tool | What opting in allows |
 |---|---|
 | `change_note_type` | Moving notes to a different note type, rewriting every selected note's field layout. |
-| `model_fields:remove` | Permanently deleting a field and its content on every note of that note type. |
+| `model_field_remove` | Permanently deleting a field and its content on every note of that note type. |
 
 Rules:
 
-- `"tool_name"` opts in a whole destructive tool.
-- `"tool_name:action"` opts in a destructive action. **A whole-tool entry does not implicitly opt in its destructive actions** — list them separately.
+- Each entry is the exact name of a destructive tool.
 - `disabled_tools` still applies on top. An opted-in tool can still be disabled.
-- Entries that match nothing, or that match a tool or action which isn't destructive, produce console warnings.
+- Entries that match nothing, or that match a tool which isn't destructive, produce console warnings.
+
+`delete_notes` and `delete_deck` are not on this list: they're visible by default. Use [`disabled_tools`](#disabled_tools) to hide them.
+
+### `enabled_opt_in_tools`
+
+`array of strings` — default `[]`
+
+The opt-in allowlist for tools that are hidden by default for reasons other than being destructive. It works the same way as `enabled_destructive_tools`, and `disabled_tools` still applies on top.
+
+```json
+{
+  "enabled_opt_in_tools": [
+    "gui_deck_review",
+    "gui_answer_card"
+  ]
+}
+```
+
+Currently there are two, and together they let your AI run a hands-free review session in Anki's own window:
+
+| Tool | What opting in allows |
+|---|---|
+| `gui_deck_review` | Opening a deck in Anki's review window. |
+| `gui_answer_card` | Pressing the answer button on the card shown there. |
 
 ## Batch limits
 

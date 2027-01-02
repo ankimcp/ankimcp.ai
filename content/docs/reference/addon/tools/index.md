@@ -7,7 +7,7 @@ keywords:
   - AnkiMCP tool reference
   - MCP tools list
   - Anki AI tools
-  - card_management
+  - delete_deck
   - destructive tools
   - AnkiMCP add-on
 weight: 1
@@ -24,24 +24,29 @@ sitemap_priority: 0.7
 
 | | Count |
 |---|---|
-| Tools | **42** |
-| ...of which are multi-action tools | 4 (`card_management`, `tag_management`, `filtered_deck`, `model_fields`), 24 actions between them |
-| ...of which are destructive and hidden by default | 1 whole tool + 1 action |
+| Tools | **67** |
+| ...of which are hidden by default | 4 (2 destructive, 2 for hands-free review in Anki's window) |
 | Resources | **7** |
 | Prompts | **2** |
 
-Documented against add-on **v0.27.0**. Any tool or action can be switched off with [`disabled_tools`](../configuration/#disabled_tools), and the destructive ones stay hidden until you list them in [`enabled_destructive_tools`](../configuration/#enabled_destructive_tools).
+Documented against add-on **v0.43.0**. Any tool can be switched off with [`disabled_tools`](../configuration/#disabled_tools), and the hidden ones stay hidden until you opt in.
 
-## Destructive tools (hidden by default)
+{{< callout type="info" >}}
+**Coming from a version before 0.40.0?** The four multi-action tools (`card_management`, `tag_management`, `filtered_deck`, `model_fields`) are gone. Each of their actions is now its own tool: `card_*`, `tag_*`, `filtered_deck_*` and `model_field_*`. Old names in your add-on config [still work](../configuration/#old-tool-names). If your AI doesn't see the new tools, [refresh its tools list](/docs/how-to/troubleshooting/#your-ai-doesnt-see-the-new-tools-after-an-add-on-update).
+{{< /callout >}}
 
-Two things are classified as **destructive** — high-risk operations that rewrite or delete data across many notes at once. The add-on **removes them from the tool list entirely** unless you opt in. Your AI assistant cannot see them, so it cannot call them by accident.
+## Tools hidden by default
 
-| Entry | Type | Why it's destructive |
+The add-on **removes these from the tool list entirely** unless you opt in. Your AI assistant cannot see them, so it cannot call them by accident.
+
+| Tool | Why it's hidden | Opt in with |
 |---|---|---|
-| `change_note_type` | Whole tool | Rewrites every selected note's field layout. |
-| `model_fields:remove` | Single action | Permanently deletes a field and its content on **every** note of that note type. |
+| `change_note_type` | **Destructive.** Rewrites every selected note's field layout. | [`enabled_destructive_tools`](../configuration/#enabled_destructive_tools) |
+| `model_field_remove` | **Destructive.** Permanently deletes a field and its content on **every** note of that note type. | [`enabled_destructive_tools`](../configuration/#enabled_destructive_tools) |
+| `gui_deck_review` | Opens a review session in Anki's own window. | [`enabled_opt_in_tools`](../configuration/#enabled_opt_in_tools) |
+| `gui_answer_card` | Presses the answer button for you. | [`enabled_opt_in_tools`](../configuration/#enabled_opt_in_tools) |
 
-To expose either one, add it to `enabled_destructive_tools` — see the [configuration reference](../configuration/#enabled_destructive_tools). Opting in a whole tool does **not** implicitly opt in its destructive actions; list `tool:action` separately.
+Other tools that delete things, such as `delete_notes` and `delete_deck`, are visible by default. To hide them, add them to [`disabled_tools`](../configuration/#disabled_tools).
 
 ## Essential tools
 
@@ -53,9 +58,24 @@ The main working set. These are the tools your assistant reaches for most.
 |---|---|
 | `list_decks` | List all decks. Returns `deck_id`, `name`, `is_filtered`; `include_stats=true` adds per-deck counts. |
 | `create_deck` | Create a new empty deck. Supports `::` nesting up to 10 levels deep (`Spanish::Verbs::Irregular`) and creates any missing parent decks. Returns `decks` (every level's full name), `depth` and `createdParentDecks`. Won't overwrite an existing deck. |
+| `delete_deck` | Delete an **empty** deck and its empty subdecks, by name or ID. If the deck or any subdeck holds even one card, it refuses and deletes nothing. See [Deleting decks](#deleting-decks). |
+| `get_deck_description` | Read a deck's description and whether Anki shows it as Markdown. |
+| `update_deck_description` | Replace a deck's description, and optionally switch Markdown on or off. An empty string clears it. |
 | `find_notes` | Search for notes using Anki's search syntax. `include_first_field=true` adds a `noteLabels` array (`noteId`, `firstField`, `truncated`, `fullLength`) so you can search and label in one call. |
 | `notes_info` | Get detailed information about specific notes — fields, tags, note type, CSS. `excerpt_chars` caps every field value at that many characters and marks it `truncated`/`fullLength`, a cheap way to survey many notes. |
 | `sync` | Synchronise the collection with AnkiWeb. Asynchronous job: `sync()` starts one, `sync(job_id)` polls its status, `sync(job_id, resolve=...)` resolves a full-sync conflict. |
+
+#### Deleting decks
+
+`delete_deck` was added in **0.43.0**. It only deletes empty decks, and **it never deletes a card or a note**. It refuses any deck that still has cards, and there is no option to override that.
+
+- **Every subdeck goes too**, so all of them must be empty. Parent decks are never touched.
+- **Cards out on loan count.** If a card from the deck is sitting in a filtered deck right now, its home deck isn't empty and the delete is refused.
+- **A filtered deck inside the deck is removed with it.** Cards it borrowed from decks elsewhere go back to their home decks.
+- **You can't point it at Anki's default deck or at a filtered deck.** Filtered decks have their own tool, `filtered_deck_delete`.
+- **Undo works if you're quick.** Anki's Undo (or `gui_undo`) brings the deck back while the deletion is still the last thing you did. Syncing changes with AnkiWeb clears the undo history.
+
+To remove a deck that still has cards, ask your AI to move the cards to another deck first (`card_change_deck`), or to delete the notes (`delete_notes`). Then it can delete the empty deck.
 
 ### Notes
 
@@ -71,9 +91,9 @@ The main working set. These are the tools your assistant reaches for most.
 
 | Tool | What it does |
 |---|---|
-| `get_due_cards` | Get the next card due for review, in true scheduler order. `skip_images`/`skip_audio` support voice-mode review. |
+| `get_due_cards` | Get the next card due for review, in true scheduler order. Returns the question only, unless `include_answer=true`. `skip_images`/`skip_audio` support voice-mode review. |
 | `present_card` | Get a card's content for review — question first, then the answer with `show_answer=true`. |
-| `rate_card` | Rate a card after review (Again / Hard / Good / Easy) and update its scheduling. |
+| `rate_card` | Rate a card after review (Again / Hard / Good / Easy) and update its scheduling. Works on any card except suspended or buried ones, which have to be unsuspended or unburied first. |
 | `cards_stats` | Bulk per-card scheduling stats for a deck and its subdecks: type, queue, interval, tags, due-today. Paginated (max 1000 per page), FSRS-independent, compact payload for analytics. |
 
 ### Note types (models)
@@ -97,63 +117,55 @@ The main working set. These are the tools your assistant reaches for most.
 | `get_media_files_names` | List media files matching a pattern, e.g. `*.mp3`. |
 | `delete_media_file` | Move a media file to Anki's trash — recoverable via Anki's Check Media dialog until the trash is emptied. |
 
-## Multi-action tools
+### Card organisation
 
-Four tools bundle several related operations behind one `action` parameter. That keeps the tool list short, which keeps your assistant's token usage down. Each action can be switched off individually with `"tool:action"` in `disabled_tools`.
-
-### `card_management` — 9 actions
-
-Manage card organisation.
-
-| Action | What it does |
+| Tool | What it does |
 |---|---|
-| `reposition` | Set the position of new cards in the learning queue. |
-| `change_deck` | Move cards between decks. Deck names follow the same rules as `create_deck`: blank names, empty levels (`A::::B`) and control characters are rejected. |
-| `bury` | Hide cards until tomorrow. |
-| `unbury` | Un-hide buried cards. |
-| `suspend` | Exclude cards from review indefinitely. |
-| `unsuspend` | Return suspended cards to review. |
-| `set_flag` | Set a colour flag, 0–7 (0 clears it). |
-| `set_due_date` | Reschedule cards using Anki's days DSL. |
-| `forget_cards` | Reset cards to new. |
+| `card_reposition` | Set the position of new cards in the learning queue. |
+| `card_change_deck` | Move cards between decks, creating the target deck if needed. Deck names follow the same rules as `create_deck`: blank names, empty levels (`A::::B`) and control characters are rejected. |
+| `card_bury` | Hide cards until tomorrow. |
+| `card_unbury` | Un-hide every buried card in a deck. |
+| `card_suspend` | Exclude cards from review indefinitely. |
+| `card_unsuspend` | Return suspended cards to review. |
+| `card_set_flag` | Set a colour flag, 0–7 (0 clears it). |
+| `card_set_due_date` | Reschedule cards using Anki's days DSL. |
+| `card_forget` | Reset cards to new. |
 
-### `tag_management` — 6 actions
+### Tags
 
-Manage tags on notes.
-
-| Action | What it does |
+| Tool | What it does |
 |---|---|
-| `add_tags` | Bulk-add tags to notes. |
-| `remove_tags` | Bulk-remove tags from notes. |
-| `replace_tags` | Swap one tag for another. |
-| `get_tags` | List all tags, or scope to a deck with the optional `deck` parameter — the distinct tags on notes that have a card in that deck, subdecks included. |
-| `clear_unused_tags` | Remove orphaned tags no longer used by any note. |
-| `batch_tags` | Apply several add/remove operations in one call, with partial success. |
+| `tag_add` | Bulk-add tags to notes. |
+| `tag_remove` | Bulk-remove tags from notes. |
+| `tag_replace` | Swap one tag for another. |
+| `tag_list` | List all tags, or scope to a deck with the optional `deck` parameter — the distinct tags on notes that have a card in that deck, subdecks included. |
+| `tag_clear_unused` | Remove orphaned tags no longer used by any note. |
+| `tag_batch` | Apply several add/remove operations in one call, with partial success. |
 
-### `filtered_deck` — 5 actions
+### Filtered decks
 
 Filtered (cram) deck lifecycle.
 
-| Action | What it does |
+| Tool | What it does |
 |---|---|
-| `create_or_update` | Create a filtered deck, or modify an existing one's search terms, limits and order. |
-| `rebuild` | Repopulate a filtered deck from its search terms. |
-| `empty` | Return all cards to their home decks, leaving the deck in place. |
-| `delete` | Delete the filtered deck (cards return to their home decks). |
-| `get_info` | Inspect decks by ID: search terms, limits, order, reschedule setting and card count. Non-filtered decks come back with `is_filtered=false`; unknown IDs are skipped and counted in `not_found`. Max 50 deck IDs per call. |
+| `filtered_deck_upsert` | Create a filtered deck, or modify an existing one's search terms (one or two), limits and order. |
+| `filtered_deck_rebuild` | Repopulate a filtered deck from its search terms. |
+| `filtered_deck_empty` | Return all cards to their home decks, leaving the deck in place. |
+| `filtered_deck_delete` | Delete the filtered deck (cards return to their home decks). |
+| `filtered_deck_get_info` | Inspect decks by ID: search terms, limits, order, reschedule setting and card count. Non-filtered decks come back with `is_filtered=false`; unknown IDs are skipped and counted in `not_found`. Max 50 deck IDs per call. |
 
-### `model_fields` — 4 actions
+### Note type fields
 
 Manage the fields on an existing note type.
 
-| Action | What it does |
+| Tool | What it does |
 |---|---|
-| `add` | Add a field, optionally at a 0-based index. |
-| `rename` | Rename a field, preserving its content. Card templates are **not** updated automatically — you have to fix references yourself. |
-| `reposition` | Reorder fields. |
-| `remove` | Delete a field and its content on every note of that type. **Destructive — hidden unless opted in** via `enabled_destructive_tools`. |
+| `model_field_add` | Add a field, optionally at a 0-based index. |
+| `model_field_rename` | Rename a field, preserving its content. Card templates are **not** updated automatically — you have to fix references yourself. |
+| `model_field_reposition` | Reorder fields. |
+| `model_field_remove` | Delete a field and its content on every note of that type. **Destructive — hidden unless opted in** via `enabled_destructive_tools`. |
 
-**One-way full sync warning:** `add`, `remove` and `reposition` change field ordinals and force a one-way full sync; a pure `rename` does not. Every result carries `will_force_full_sync`, reflecting the collection's actual (sticky, collection-wide) state after the write.
+**One-way full sync warning:** adding, removing and repositioning fields changes their order numbers and forces a one-way full sync; a pure rename does not. Every result carries `will_force_full_sync`, reflecting the collection's actual (sticky, collection-wide) state after the write.
 
 ## FSRS tools
 
@@ -175,12 +187,14 @@ These drive Anki's own windows — useful when you want to *see* something happe
 | `gui_browse` | Open the card browser with a search query. Returns the matching card IDs. |
 | `gui_add_cards` | Open the Add Cards dialog (it does not pre-fill fields). |
 | `gui_edit_note` | Open the note editor for a specific note ID. |
-| `gui_current_card` | Get the card currently on screen in the reviewer: question and answer HTML, fields, note and card IDs, deck, note type, and the interval behind each answer button. |
+| `gui_current_card` | Get the card currently on screen in the reviewer: question HTML, note and card IDs, deck, note type, and the interval behind each answer button. The answer and the note's fields are left out unless `include_answer=true`. |
 | `gui_show_question` | Show the question side of the card on screen. |
 | `gui_show_answer` | Flip the card on screen to its answer side. |
 | `gui_select_card` | Select a specific card in an already-open card browser. |
 | `gui_deck_browser` | Navigate to the deck browser. |
 | `gui_undo` | Undo the last operation in Anki. |
+| `gui_deck_review` | Open a deck in Anki's own review window. **Hidden unless opted in** via `enabled_opt_in_tools`. |
+| `gui_answer_card` | Press an answer button on the card in the review window, for hands-free rating. **Hidden unless opted in** via `enabled_opt_in_tools`. |
 
 ## Resources
 
@@ -207,19 +221,19 @@ Prompts are ready-made workflows. In most AI clients they appear as something yo
 
 ## Turning tools off
 
-Every tool and every action can be hidden from your AI client. Reasons you might: fewer tools means fewer tokens per request, and some people simply don't want an assistant able to delete notes.
+Every tool can be hidden from your AI client. Reasons you might: fewer tools means fewer tokens per request, and some people simply don't want an assistant able to delete notes or decks.
 
 ```json
 {
   "disabled_tools": [
     "sync",
-    "card_management:bury",
-    "card_management:unbury"
+    "delete_notes",
+    "delete_deck"
   ]
 }
 ```
 
-`"tool_name"` disables the whole tool; `"tool_name:action"` disables one action inside a multi-action tool. Disabled entries are stripped from the MCP schema entirely, so clients never see them. Full syntax and the opt-in list for destructive tools are on the [configuration reference](../configuration/).
+Each entry is a tool name. Disabled tools are stripped from the MCP schema entirely, so clients never see them. The opt-in lists for hidden tools are on the [configuration reference](../configuration/).
 
 ---
 
